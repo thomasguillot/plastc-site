@@ -62,6 +62,7 @@ export default {
 		'wordmark-size': size( 'prose' ),
 		'wordmark-background': 'transparent',
 		'wordmark-foreground': 'var(--foreground)',
+		'foot-name-height': '11rem',
 		'wordmark-inset': '0rem',
 		'menu-font': font( 'sans' ),
 		'menu-size': size( 'label' ),
