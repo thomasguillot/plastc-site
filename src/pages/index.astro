@@ -1,0 +1,23 @@
+---
+import '../../generated/styles/choices.css';
+import ThemeHome from 'documentation-site/components/ThemeHome.astro';
+import { choices, product, site } from 'documentation-site/site';
+import stage from '../stage.css?raw';
+
+const patterns = product.patterns.filter( ( { categories } ) => categories.includes( site.slug ) );
+const figures: [ number, string ][] = [
+	[ patterns.length, 'patterns for pages and shops' ],
+	[ choices!.styles.length, 'styles' ],
+	[ product.templates.length, 'templates' ],
+];
+---
+
+<ThemeHome title="A site you want to press" page="a theme with a molded plastic look" description="Plastc is a WordPress theme with a soft, molded plastic look, for blogs and small shops. Buttons are raised and go down when you press them." figures={ figures } layout={ stage } alt="Parts made with the theme: a panel with a green readout and a table, raised buttons, status lights, wells and notices.">
+	Plastc is a WordPress theme for blogs and small shops that want to look like an object, not a page. Buttons are raised and go down when you press them. Fields and displays sit lower than the surface around them.
+	<Fragment slot="facts">
+		<div><h3>With a shop</h3><p>Add WooCommerce, and your products are wide panels with the price on a small green display. The filters are raised buttons, and the cart, checkout and account pages match. <a href="/shop/open-your-shop/">Open your shop</a></p></div>
+		<div><h3>For writing too</h3><p>The list of posts has a row for each one, with its date on a small display and the newest at the top. <a href="/guides/list-of-posts/">The list of posts</a></p></div>
+		<div><h3>Easy to read</h3><p>Text has a contrast of 4.5:1 or more, in light and in dark, and a status is never a color alone. <a href="/guides/accessibility/">What was checked</a></p></div>
+		<div><h3>Less motion</h3><p>The parts move only for visitors who have not asked for less motion.</p></div>
+	</Fragment>
+</ThemeHome>

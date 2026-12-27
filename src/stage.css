@@ -1,0 +1,12 @@
+.stage { align-items: start; display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr); }
+.stage > div { min-width: 0; }
+.stage > div > * { margin: 0; }
+.stage > :nth-child(4) .wp-block-column:last-child { display: none; }
+.stage > :nth-child(4) p:last-child { font-size: clamp(20px, 2.2vw, 32px) !important; white-space: nowrap; }
+@media (max-width: 899px) {
+	.stage > :nth-child(4) { display: none; }
+}
+@media (min-width: 900px) {
+	.stage { column-gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.stage > :first-child { grid-row: 1 / span 3; }
+}
