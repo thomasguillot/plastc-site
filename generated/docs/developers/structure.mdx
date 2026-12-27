@@ -24,21 +24,21 @@ npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patte
 
 They need Python 3.10 or later and nothing else.
 
-Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `assets/css/`, the templates, the parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns.
+Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `assets/css/`, `assets/js/`, the templates, the parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns.
 
 ## Where to look
 
 - **A color, font, size or space:** `bin/build-theme-json.py`.
 - **The blocks on a page:** the pattern behind its template. A template is one line that points to a `hidden-*` pattern.
 - **Something `theme.json` cannot express:** `style.css`. The gradients, hover and press of buttons are there.
-- **Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`. The button styles are `theme.json` partials.
+- **Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`, and in `assets/css/search.css` for the Search block. The button styles are `theme.json` partials.
 - **The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `functions.php` drops the shop patterns and hides the shop templates, so a page named Cart stays an ordinary page.
 
 ## Where the look comes from
 
 The token values come from `plastc.css` in the [Plastc library](https://github.com/thomasguillot/plastc-tailwind). When the library changes, update the values at the top of `bin/build-theme-json.py`, the matching recipes in `style.css` and the looks in `tests/plastc-buttons.json`.
 
-The parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch.
+The search panel is its command menu. The other parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch.
 
 ## Depth
 
@@ -47,9 +47,58 @@ Every part sits at one of four depths, as in the library:
 - **Plane**: the housing and every layout container. Flush, and separated by a molded seam (a hairline and a highlight lip), never by a shadow.
 - **Raised**: only parts you press, such as buttons and keys.
 - **Recessed**: only parts that hold input or output, such as fields, wells and readouts.
-- **Float**: only overlays, such as submenus.
+- **Float**: only overlays, such as submenus and the search panel.
 
 Shadows are built from a light at the top left. Colors come from the `theme.json` palette and the `--wp--custom--k--*` tokens, so a style only swaps values.
+
+## The search
+
+The search icon is the core Search block with the **Icon** block style, `is-style-icon`.
+
+| File | What it holds |
+| --- | --- |
+| `inc/search.php` | Turns the block into a button, and prints the dialogs in the footer of the page |
+| `assets/js/search.js` | A script module: opens the dialog, asks for results, handles the keys |
+| `assets/css/search.css` | The button, the dialog, and the icon in the editor |
+
+The script and the stylesheet load only on pages with such a block. The button submits an empty search to the search page. The script takes over when it has loaded, so the icon works without it.
+
+Results come from one request to `/wp/v2/search` for all post types. In a shop a second one goes to `/wc/store/v1/products`, which knows the prices and leaves out products hidden from the shop's search. A follow-up is sent only when posts crowd out another type, or when WordPress finds a product that the shop does not find by its name or SKU. Requests are sent as a visitor, so nobody sees more than the public does.
+
+A request goes out 350 milliseconds after the last key, from two letters on. WordPress finishes a search that a browser has cancelled, so a new one waits until the last one is answered.
+
+The dialog covers every post type that is public, in the REST API and not excluded from search. To leave one out, register it with `exclude_from_search`, or for a type that is not yours:
+
+```php
+add_filter(
+	'register_post_type_args',
+	function ( $args, $name ) {
+		return 'recipe' === $name ? array( 'exclude_from_search' => true ) + $args : $args;
+	},
+	10,
+	2
+);
+```
+
+This takes it off the search page as well. To keep it there, define `plastc_search_types()` in a child theme and return the types you want, with their plural names.
+
+A plugin that hides single posts from the search page often changes the main query only. The dialog does not use that query, so those posts still show in it. Hide them there too with the filter `rest_post_search_query`:
+
+```php
+add_filter(
+	'rest_post_search_query',
+	function ( $query ) {
+		$query['post__not_in'] = array_merge( $query['post__not_in'] ?? array(), array( 12, 34 ) );
+		return $query;
+	}
+);
+```
+
+Blocks with the same label, placeholder and query share a dialog. A block with a post type in its query searches only that type.
+
+In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The rules for `plastc-header-tools` are for headers saved before the search was a button. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button.
+
+The look follows the command menu of the library: a floating panel with a field and a list of results set into it.
 
 ## Button colors
 

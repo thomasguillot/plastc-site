@@ -57,7 +57,7 @@
 				},
 				{
 					"heading": "install-the-theme",
-					"content": "Open your site. It shows your posts, newest first, under the title **Blog**. The header lists your pages and has a search field."
+					"content": "Open your site. It shows your posts, newest first, under the title **Blog**. The header lists your pages and has a search button."
 				},
 				{
 					"heading": "install-the-theme",
@@ -619,7 +619,7 @@
 					"content": "Keywords: shop buttons search menu"
 				},
 				{
-					"content": "This page is for site owners. The header holds your logo, your site title, your menu and a search field. With WooCommerce it also has an account button and a cart button. It scrolls with the page."
+					"content": "This page is for site owners. The header holds your logo, your site title, your menu and a search button. With WooCommerce it also has an account button and a cart button. It scrolls with the page."
 				},
 				{
 					"heading": "change-it",
@@ -631,7 +631,7 @@
 				},
 				{
 					"heading": "change-it",
-					"content": "Click the block to change. To remove the search field, select it, open **Options** in the toolbar and choose **Delete**."
+					"content": "Click the block to change."
 				},
 				{
 					"heading": "change-it",
@@ -640,6 +640,93 @@
 				{
 					"heading": "change-it",
 					"content": "The links come from your menu. See Set up your menu."
+				},
+				{
+					"heading": "the-search",
+					"content": "The search button opens a panel over the page."
+				},
+				{
+					"heading": "the-search",
+					"content": "Results show from the second letter on: up to four products, pages and posts each, and the price of a product. The last row leads to the search page with every result. **Ctrl+K** opens the panel too, or **⌘K** on a Mac, and **Esc** closes it."
+				},
+				{
+					"heading": "the-search",
+					"content": "On phones the button stays in the header, and the panel is as wide as the screen."
+				},
+				{
+					"heading": "what-it-finds",
+					"content": "| It finds                                          | It leaves out                                   |\n| ------------------------------------------------- | ----------------------------------------------- |\n| Pages and posts, by their title, text and excerpt | Drafts, private posts and posts with a password |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-finds",
+					"content": "| It finds                               | It leaves out                                                                             |\n| -------------------------------------- | ----------------------------------------------------------------------------------------- |\n| Products, by name, SKU and description | Products that you hide from search, and every product while the shop says **Coming soon** |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-finds",
+					"content": "| It finds                                    | It leaves out                           |\n| ------------------------------------------- | --------------------------------------- |\n| What a plugin adds, when it can be searched | Comments, categories, tags and pictures |",
+					"table": "table-0"
+				},
+				{
+					"heading": "change-or-remove-the-button",
+					"content": "The button is WordPress's own Search block with the **Icon** style."
+				},
+				{
+					"heading": "change-or-remove-the-button",
+					"content": "Open **Header** as above and click the search button. A field shows beside it while it is selected."
+				},
+				{
+					"heading": "change-or-remove-the-button",
+					"content": "To change the hint in the panel, type in that field. To remove the search, open **Options** in the toolbar and choose **Delete**."
+				},
+				{
+					"heading": "change-or-remove-the-button",
+					"content": "Choose **Save**."
+				},
+				{
+					"heading": "change-or-remove-the-button",
+					"content": "You can have the button anywhere else too: add a Search block and choose the **Icon** style."
+				},
+				{
+					"heading": "show-a-field-instead",
+					"content": "Open **Header** and click the search button."
+				},
+				{
+					"heading": "show-a-field-instead",
+					"content": "In the sidebar, open **Styles**, the half-filled circle, and choose **Default**."
+				},
+				{
+					"heading": "show-a-field-instead",
+					"content": "Open **Settings**, the gear, and set **Button position** to **No button**."
+				},
+				{
+					"heading": "show-a-field-instead",
+					"content": "Choose **Save**."
+				},
+				{
+					"heading": "show-a-field-instead",
+					"content": "The field shows at every width. Where it does not fit beside a long menu, it moves below it. What a visitor types opens the search page, without results on the way."
+				},
+				{
+					"heading": "if-your-header-has-no-button",
+					"content": "A header that you saved with an earlier version keeps its search field."
+				},
+				{
+					"heading": "if-your-header-has-no-button",
+					"content": "Open **Header**. In the sidebar, under **Design**, click **Header**."
+				},
+				{
+					"heading": "if-your-header-has-no-button",
+					"content": "Your menu, logo and title are still there. Other blocks you added are not, so put them back."
+				},
+				{
+					"heading": "if-your-header-has-no-button",
+					"content": "Choose **Save**."
+				},
+				{
+					"heading": "if-your-header-has-no-button",
+					"content": "It is not enough to choose the **Icon** style for the old field. That field is hidden on phones, and so is a button made from it."
 				},
 				{
 					"heading": "get-the-themes-header-back",
@@ -662,6 +749,26 @@
 				{
 					"id": "change-it",
 					"content": "Change it"
+				},
+				{
+					"id": "the-search",
+					"content": "The search"
+				},
+				{
+					"id": "what-it-finds",
+					"content": "What it finds"
+				},
+				{
+					"id": "change-or-remove-the-button",
+					"content": "Change or remove the button"
+				},
+				{
+					"id": "show-a-field-instead",
+					"content": "Show a field instead"
+				},
+				{
+					"id": "if-your-header-has-no-button",
+					"content": "If your header has no button"
 				},
 				{
 					"id": "get-the-themes-header-back",
@@ -721,10 +828,13 @@
 					"content": "Up to 781 pixels wide, the menu becomes a round button. With WooCommerce the header holds more, so it does so at 1023 pixels."
 				},
 				{
-					"content": "The button opens a panel with the menu and a search field, and the cart and account links when there is a shop."
+					"content": "The button opens a panel with the menu, and the cart and account links when there is a shop."
 				},
 				{
-					"content": "The search field leaves the header on phones."
+					"content": "The search button stays in the header at every width. The panel holds a search field too, which shows only when the header has no search button."
+				},
+				{
+					"content": "The account button leaves the header on phones. The panel has its link."
 				},
 				{
 					"content": "Columns stack, and a wide table scrolls sideways."
@@ -931,6 +1041,14 @@
 					"content": "A color for all buttons leaves Signal, Go, Quiet and Danger as they are. See Buttons."
 				},
 				{
+					"heading": "my-header-has-a-search-field-not-a-button",
+					"content": "You saved the header with an earlier version. Get the button."
+				},
+				{
+					"heading": "the-search-shows-no-results-while-i-type",
+					"content": "The search panel asks your site through the WordPress REST API. Some security plugins close it to visitors. Allow `wp/v2/search` in the plugin, and with WooCommerce `wc/store/v1/products`. Pressing Enter works either way."
+				},
+				{
 					"heading": "my-colors-went-back",
 					"content": "Choosing a style under **Browse styles** replaces the colors. Choose the style first, then change them."
 				},
@@ -989,6 +1107,14 @@
 					"content": "I changed the button color and some buttons stayed"
 				},
 				{
+					"id": "my-header-has-a-search-field-not-a-button",
+					"content": "My header has a search field, not a button"
+				},
+				{
+					"id": "the-search-shows-no-results-while-i-type",
+					"content": "The search shows no results while I type"
+				},
+				{
 					"id": "my-colors-went-back",
 					"content": "My colors went back"
 				},
@@ -1045,6 +1171,10 @@
 				},
 				{
 					"heading": "what-the-theme-does",
+					"content": "A search panel that works with the keyboard alone, says how many results it has, and gives the focus back to its button."
+				},
+				{
+					"heading": "what-the-theme-does",
 					"content": "Text contrast of 4.5:1 or more, in the light and the dark style."
 				},
 				{
@@ -1069,7 +1199,7 @@
 				},
 				{
 					"heading": "known-limits",
-					"content": "The checks ran in Chromium. Submenus were also tried in WebKit and Firefox. Forced colors was emulated, not tested on Windows."
+					"content": "The checks ran in Chromium. Submenus and the search panel were also tried in WebKit and Firefox. Forced colors was emulated, not tested on Windows."
 				},
 				{
 					"heading": "known-limits",
@@ -1492,6 +1622,10 @@
 					"heading": "lists-quotes-and-tables",
 					"content": "| Block | Style   | What it is                  |\n| ----- | ------- | --------------------------- |\n| Table | Compare | Choices centered in columns |",
 					"table": "table-2"
+				},
+				{
+					"heading": "search",
+					"content": "**Icon** turns a Search block into a round button that opens a search panel."
 				}
 			],
 			"headings": [
@@ -1510,6 +1644,10 @@
 				{
 					"id": "lists-quotes-and-tables",
 					"content": "Lists, quotes and tables"
+				},
+				{
+					"id": "search",
+					"content": "Search"
 				}
 			]
 		}
@@ -1742,7 +1880,7 @@
 				},
 				{
 					"heading": "install-woocommerce",
-					"content": "Your header now has an account button and a cart button. If not, see Shop buttons."
+					"content": "Your header now has an account button and a cart button, and its search finds your products. If not, see Shop buttons."
 				},
 				{
 					"heading": "add-a-product",
@@ -2016,7 +2154,7 @@
 				},
 				{
 					"heading": "two-scripts-write-part-of-it",
-					"content": "Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `assets/css/`, the templates, the parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns."
+					"content": "Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `assets/css/`, `assets/js/`, the templates, the parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns."
 				},
 				{
 					"heading": "where-to-look",
@@ -2032,7 +2170,7 @@
 				},
 				{
 					"heading": "where-to-look",
-					"content": "**Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`. The button styles are `theme.json` partials."
+					"content": "**Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`, and in `assets/css/search.css` for the Search block. The button styles are `theme.json` partials."
 				},
 				{
 					"heading": "where-to-look",
@@ -2044,7 +2182,7 @@
 				},
 				{
 					"heading": "where-the-look-comes-from",
-					"content": "The parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch."
+					"content": "The search panel is its command menu. The other parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch."
 				},
 				{
 					"heading": "depth",
@@ -2064,11 +2202,66 @@
 				},
 				{
 					"heading": "depth",
-					"content": "**Float**: only overlays, such as submenus."
+					"content": "**Float**: only overlays, such as submenus and the search panel."
 				},
 				{
 					"heading": "depth",
 					"content": "Shadows are built from a light at the top left. Colors come from the `theme.json` palette and the `--wp--custom--k--*` tokens, so a style only swaps values."
+				},
+				{
+					"heading": "the-search",
+					"content": "The search icon is the core Search block with the **Icon** block style, `is-style-icon`."
+				},
+				{
+					"heading": "the-search",
+					"content": "| File             | What it holds                                                                   |\n| ---------------- | ------------------------------------------------------------------------------- |\n| `inc/search.php` | Turns the block into a button, and prints the dialogs in the footer of the page |",
+					"table": "table-1"
+				},
+				{
+					"heading": "the-search",
+					"content": "| File                  | What it holds                                                         |\n| --------------------- | --------------------------------------------------------------------- |\n| `assets/js/search.js` | A script module: opens the dialog, asks for results, handles the keys |",
+					"table": "table-1"
+				},
+				{
+					"heading": "the-search",
+					"content": "| File                    | What it holds                                      |\n| ----------------------- | -------------------------------------------------- |\n| `assets/css/search.css` | The button, the dialog, and the icon in the editor |",
+					"table": "table-1"
+				},
+				{
+					"heading": "the-search",
+					"content": "The script and the stylesheet load only on pages with such a block. The button submits an empty search to the search page. The script takes over when it has loaded, so the icon works without it."
+				},
+				{
+					"heading": "the-search",
+					"content": "Results come from one request to `/wp/v2/search` for all post types. In a shop a second one goes to `/wc/store/v1/products`, which knows the prices and leaves out products hidden from the shop's search. A follow-up is sent only when posts crowd out another type, or when WordPress finds a product that the shop does not find by its name or SKU. Requests are sent as a visitor, so nobody sees more than the public does."
+				},
+				{
+					"heading": "the-search",
+					"content": "A request goes out 350 milliseconds after the last key, from two letters on. WordPress finishes a search that a browser has cancelled, so a new one waits until the last one is answered."
+				},
+				{
+					"heading": "the-search",
+					"content": "The dialog covers every post type that is public, in the REST API and not excluded from search. To leave one out, register it with `exclude_from_search`, or for a type that is not yours:"
+				},
+				{
+					"heading": "the-search",
+					"content": "This takes it off the search page as well. To keep it there, define `plastc_search_types()` in a child theme and return the types you want, with their plural names."
+				},
+				{
+					"heading": "the-search",
+					"content": "A plugin that hides single posts from the search page often changes the main query only. The dialog does not use that query, so those posts still show in it. Hide them there too with the filter `rest_post_search_query`:"
+				},
+				{
+					"heading": "the-search",
+					"content": "Blocks with the same label, placeholder and query share a dialog. A block with a post type in its query searches only that type."
+				},
+				{
+					"heading": "the-search",
+					"content": "In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The rules for `plastc-header-tools` are for headers saved before the search was a button. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button."
+				},
+				{
+					"heading": "the-search",
+					"content": "The look follows the command menu of the library: a floating panel with a field and a list of results set into it."
 				},
 				{
 					"heading": "button-colors",
@@ -2081,37 +2274,37 @@
 				{
 					"heading": "layouts",
 					"content": "| Part    | Where it is used                                      | Pattern or style                                                   |\n| ------- | ----------------------------------------------------- | ------------------------------------------------------------------ |\n| Console | Shop, categories, tags, attributes and product search | `hidden-shop-archive`, `hidden-shop-search`, `hidden-shop-filters` |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
 					"content": "| Part    | Where it is used                             | Pattern or style                          |\n| ------- | -------------------------------------------- | ----------------------------------------- |\n| Shelves | The products under the console, two to a row | `hidden-shop-shelves`, `hidden-shop-card` |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
 					"content": "| Part | Where it is used                                | Pattern or style  |\n| ---- | ----------------------------------------------- | ----------------- |\n| Rack | Related products, upsells and the shop patterns | `hidden-shop-row` |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
 					"content": "| Part            | Where it is used                    | Pattern or style |\n| --------------- | ----------------------------------- | ---------------- |\n| Device and deck | Single product and the product hero | `.plastc-device` |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
 					"content": "| Part | Where it is used                                                    | Pattern or style                     |\n| ---- | ------------------------------------------------------------------- | ------------------------------------ |\n| Log  | Posts page, archives, search results and the posts under an article | `hidden-post-log`, `hidden-post-row` |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
 					"content": "| Part  | Where it is used      | Pattern or style |\n| ----- | --------------------- | ---------------- |\n| Cover | The top of an article | `hidden-single`  |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
 					"content": "| Part    | Where it is used               | Pattern or style                      |\n| ------- | ------------------------------ | ------------------------------------- |\n| Receipt | Order summary and order totals | `assets/css/woocommerce-checkout.css` |",
-					"table": "table-1"
+					"table": "table-2"
 				},
 				{
 					"heading": "layouts",
@@ -2182,6 +2375,10 @@
 				{
 					"id": "depth",
 					"content": "Depth"
+				},
+				{
+					"id": "the-search",
+					"content": "The search"
 				},
 				{
 					"id": "button-colors",

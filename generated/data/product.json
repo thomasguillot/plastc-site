@@ -44,7 +44,7 @@
 		{
 			"slug": "header",
 			"title": "Header",
-			"description": "Site title and a row of quiet navigation buttons on the left, a recessed search field on the right. It scrolls with the page.",
+			"description": "Site title and a row of quiet navigation buttons on the left, round buttons on the right: search, and with WooCommerce the account and the cart. It scrolls with the page.",
 			"categories": [
 				"header"
 			],
@@ -71,7 +71,7 @@
 		{
 			"slug": "navigation-overlay",
 			"title": "Navigation Overlay",
-			"description": "The small-screen menu as a floating panel: the site title and a close button, the menu in rows divided by fine lines, and a search field.",
+			"description": "The small-screen menu as a floating panel: the site title and a close button, the menu in rows divided by fine lines, and a search field, which shows when the header has no search icon.",
 			"categories": [
 				"navigation"
 			],
@@ -238,7 +238,8 @@
 				"Light and Dark styles, block styles, eight templates and eleven patterns.",
 				"WooCommerce support: seven shop templates, nine shop patterns, a cart button and an account button in the header, and styles for the shop, the cart, the checkout and My account.",
 				"Right-to-left support. Shadows keep their direction in right-to-left languages.",
-				"A small-screen menu: a round button in the header opens a panel that slides in with the menu and the search field. The Navigation Overlay template part holds it.",
+				"A search button in the header that opens a panel, with results while you type: pages, posts, and products with their prices.",
+				"A small-screen menu: a round button in the header opens a panel that slides in with the menu. The Navigation Overlay template part holds it.",
 				"Focus rings for links, buttons, fields and selects, which you can edit in the Styles panel.",
 				"Edges for forced-colors mode, where shadows are not drawn.",
 				"Accessibility pass: see accessibility.txt for what was tested and what was not."

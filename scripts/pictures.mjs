@@ -48,11 +48,9 @@ const persona = php( 'require_once ABSPATH . "wp-admin/includes/admin.php"; wp_s
 
 /* Visitors and editors */
 
-const DESKTOP = [ 1200, 900, 1.75 ];
-// The narrowest window that still has the whole menu, so that its words are as large as they can be.
-const HEADER = [ 1024, 900, 2 ];
-const PHONE = [ 390, 844, 1.5 ];
-const WINDOW = [ 1200, 800, 2 ];
+// One size for the pictures of all products.
+const DESKTOP = [ 1280, 900, 2 ];
+const PHONE = [ 390, 844, 2 ];
 
 /** A page as somebody who is not signed in sees it. */
 const reader = ( size, task ) => visit( ...size, async ( page, context ) => {
@@ -68,7 +66,7 @@ const seen = ( name, path, task, size = DESKTOP ) => picture( name, ( file ) => 
 
 const quiet = ( page ) => page.addStyleTag( { content: '.components-snackbar-list,.notice,.update-nag{display:none!important}' } );
 
-const edited = ( name, path, task, size = WINDOW ) => picture( name, ( file ) => visit( ...size, async ( page ) => {
+const edited = ( name, path, task, size = DESKTOP ) => picture( name, ( file ) => visit( ...size, async ( page ) => {
 	await editor( page, path );
 	await quiet( page );
 	await task( page, file );
@@ -123,7 +121,7 @@ async function patterns( call, shown ) {
 				}
 				await hideHeader( page );
 				await page.locator( '#shot' ).screenshot( file );
-			}, [ 1200, 900, 1.5 ] ), { template: 'page-no-title' } );
+			} ), { template: 'page-no-title' } );
 		}
 	}
 }
@@ -168,10 +166,10 @@ async function insert( page, ...names ) {
 async function fresh() {
 	await start( [
 		persona,
-		php( 'update_option( "blogname", "Harbor Works" ); update_option( "permalink_structure", "/%postname%/" );' ),
+		php( 'update_option( "blogname", "Plastc" ); update_option( "permalink_structure", "/%postname%/" );' ),
 	] );
 
-	await picture( 'install-1.png', ( file ) => visit( 1100, 800, 2, async ( page ) => {
+	await picture( 'install-1.png', ( file ) => visit( ...DESKTOP, async ( page ) => {
 		await page.goto( origin + '/wp-admin/theme-install.php?browse=popular' );
 		await quiet( page );
 		await page.addStyleTag( { content: '#wpadminbar,#screen-meta-links,.theme-browser,.wp-filter{display:none!important}' } );
@@ -179,7 +177,7 @@ async function fresh() {
 		await page.locator( '#themezip' ).setInputFiles( { name: 'plastc.zip', mimeType: 'application/zip', buffer: Buffer.from( 'PK' ) } );
 		await page.evaluate( () => document.activeElement.blur() );
 		await page.waitForTimeout( 800 );
-		await between( page, file, page.locator( '.wrap > h1' ), page.locator( '.wp-upload-form' ), { x: 160, width: 940, above: 16, below: 24 } );
+		await between( page, file, page.locator( '.wrap > h1' ), page.locator( '.wp-upload-form' ), { x: 160, width: 1120, above: 16, below: 24 } );
 	} ) );
 	await seen( 'install-2.jpg', '/', async ( page, file ) => {
 		await page.screenshot( { ...file, fullPage: true } );
@@ -205,7 +203,7 @@ async function fresh() {
 		await seen( 'home-page-2.jpg', '/', async ( page, file ) => {
 			await between( page, file, page.locator( 'header' ).first(), page.locator( 'main .wp-block-group.is-style-panel' ).last(), { above: 0, below: 40 } );
 		} );
-		await picture( 'menu-1.png', ( file ) => visit( ...WINDOW, async ( page ) => {
+		await picture( 'menu-1.png', ( file ) => visit( ...DESKTOP, async ( page ) => {
 			await editor( page, '/wp-admin/site-editor.php?p=/navigation' );
 			await quiet( page );
 			await page.getByRole( 'button', { name: 'Actions' } ).first().click();
@@ -236,7 +234,7 @@ async function studio() {
 	} );
 	await seen( 'menu-2.jpg', '/work/', async ( page, file ) => {
 		await page.locator( 'header' ).first().screenshot( file );
-	}, HEADER );
+	} );
 	await seen( 'first-post-2.jpg', '/ferry-timetable/', async ( page, file ) => {
 		await between( page, file, page.locator( 'header' ).first(), page.locator( '.plastc-cover' ), { above: 0, below: 32 } );
 	} );
@@ -259,7 +257,7 @@ async function studio() {
 		const [ image ] = await call( '/wp/v2/media?search=studio' );
 		const content = [ 'We moved the studio one floor down, to the room with the north windows. The desks went in on a Friday, and by Monday the plotter was running again.', 'The light is even all day, which matters when two people are arguing about a shade of gray. There is also a kettle that nobody has to queue for.', 'Come by on a weekday afternoon. The door on Pier Street is open, and the stairs are shorter than they were.' ].map( ( text ) => `<!-- wp:paragraph --><p>${ text }</p><!-- /wp:paragraph -->` ).join( '' );
 		const { id } = await call( '/wp/v2/posts', 'POST', { title: 'We have moved downstairs', content, excerpt: 'Same building, better windows, and a kettle that nobody has to queue for.', author: author.id, categories: [ category.id ], featured_media: image.id, status: 'draft' } );
-		await visit( ...WINDOW, async ( page ) => {
+		await visit( ...DESKTOP, async ( page ) => {
 			await editor( page, `/wp-admin/post.php?post=${ id }&action=edit` );
 			await quiet( page );
 			await sidebar( page, 'Post' );
@@ -277,7 +275,7 @@ async function studio() {
 		await sidebar( page, 'Block' );
 		await page.getByRole( 'button', { name: 'Edit pattern' } ).first().waitFor();
 		await page.waitForTimeout( 2500 );
-		await page.screenshot( { ...file, clip: { x: 0, y: 0, width: 1200, height: 800 } } );
+		await page.screenshot( { ...file, clip: { x: 0, y: 0, width: 1280, height: 900 } } );
 	} );
 	await edited( 'build-a-page-2.png', '/wp-admin/post-new.php?post_type=page', async ( page, file ) => {
 		await canvas( page ).getByRole( 'textbox', { name: 'Add title' } ).fill( 'Visit us' );
@@ -288,44 +286,27 @@ async function studio() {
 		await page.waitForTimeout( 500 );
 		await page.getByRole( 'option', { name: 'Page, no title' } ).hover();
 		await page.waitForTimeout( 500 );
-		await page.screenshot( { ...file, clip: { x: 540, y: 60, width: 660, height: 500 } } );
+		await page.screenshot( { ...file, clip: { x: 620, y: 60, width: 660, height: 500 } } );
 	} );
 
-	await picture( 'logo-1.png', ( file ) => manage( async ( call, admin ) => {
-		const { site_logo: logo } = await call( '/wp/v2/settings' );
-		const wordmark = await visit( 520, 120, 1, async ( page ) => {
-			await page.setContent( '<body style="margin:0;background:transparent;width:520px;height:120px;display:flex;align-items:center;gap:22px;font:700 62px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.03em;color:#26262a;white-space:nowrap"><span style="width:84px;height:84px;border-radius:22px;background:#b23c0a;box-shadow:inset 0 0 0 20px #b23c0a,inset 0 0 0 42px #fff"></span>halden studio</body>' );
-			return ( await page.screenshot( { omitBackground: true } ) ).toString( 'base64' );
-		} );
-		const id = await admin.evaluate( async ( data ) => {
-			const bytes = Uint8Array.from( atob( data ), ( letter ) => letter.charCodeAt( 0 ) );
-			const body = new FormData();
-			body.append( 'file', new File( [ bytes ], 'halden-studio.png', { type: 'image/png' } ) );
-			body.append( 'alt_text', 'Halden Studio' );
-			return ( await window.wp.apiFetch( { path: '/wp/v2/media', method: 'POST', body } ) ).id;
-		}, wordmark );
-		await call( '/wp/v2/settings', 'POST', { site_logo: id } );
-		await visit( 1440, 760, 2, async ( page ) => {
-			await editor( page, '/wp-admin/site-editor.php?p=/wp_template_part/plastc//header&canvas=edit' );
-			await quiet( page );
-			await select( page, 'core/site-logo' );
-			await sidebar( page, 'Block' );
-			await page.waitForTimeout( 1000 );
-			const width = page.getByRole( 'spinbutton', { name: 'Image width' } );
-			await width.fill( '150' );
-			await width.blur();
-			await select( page, 'core/site-logo' );
-			await page.waitForTimeout( 3000 );
-			await page.screenshot( file );
-		} );
-		await call( '/wp/v2/settings', 'POST', { site_logo: logo } );
-		await call( `/wp/v2/media/${ id }?force=true`, 'DELETE' );
+	await picture( 'logo-1.png', ( file ) => visit( 1440, 900, 2, async ( page ) => {
+		await editor( page, '/wp-admin/site-editor.php?p=/wp_template_part/plastc//header&canvas=edit' );
+		await quiet( page );
+		await select( page, 'core/site-logo' );
+		await sidebar( page, 'Block' );
+		await page.waitForTimeout( 1000 );
+		const width = page.getByRole( 'spinbutton', { name: 'Image width' } );
+		await width.fill( '48' );
+		await width.blur();
+		await select( page, 'core/site-logo' );
+		await page.waitForTimeout( 3000 );
+		await page.screenshot( file );
 	} ) );
 
 	await edited( 'templates-1.png', '/wp-admin/site-editor.php?p=/template', async ( page, file ) => {
 		await page.waitForTimeout( 10000 );
 		await page.screenshot( file );
-	}, [ 1200, 900, 2 ] );
+	} );
 	await edited( 'light-and-dark-1.png', '/wp-admin/site-editor.php?p=/styles', async ( page, file ) => {
 		await page.getByRole( 'button', { name: 'Browse styles' } ).click();
 		await page.waitForTimeout( 5000 );
@@ -374,19 +355,19 @@ async function studio() {
 				const x = boxes[ 0 ].x - 24;
 				const y = boxes[ 0 ].y - 20;
 				await page.screenshot( { ...file, clip: { x, y, width: boxes.at( -1 ).right + 24 - x, height: boxes[ 0 ].height + 40 } } );
-			}, [ 700, 500, 2 ] ), { template: 'page-no-title' } );
+			} ), { template: 'page-no-title' } );
 			await sample( call, pattern( 'parts' ), async ( path ) => {
 				const section = ( page, text ) => page.locator( '#shot .plastc-seam-top' ).filter( { hasText: text } ).last();
 				await seen( 'block-styles-1.jpg', path, async ( page, file ) => {
 					const boxes = page.locator( '#shot .wp-block-columns' ).filter( { has: page.locator( '.wp-block-column.is-style-lcd' ) } ).last();
 					await between( page, file, boxes, boxes, { above: 12, below: 12 } );
-				}, [ 1200, 900, 1.5 ] );
+				} );
 				await seen( 'block-styles-2.jpg', path, async ( page, file ) => {
 					await framed( page, file, section( page, 'Labels:' ) );
-				}, [ 900, 900, 1.5 ] );
+				} );
 				await seen( 'block-styles-3.jpg', path, async ( page, file ) => {
 					await framed( page, file, section( page, /Lists/ ) );
-				}, [ 1200, 900, 1.5 ] );
+				} );
 			}, { template: 'page-no-title' } );
 			await patterns( call, [ 'hero-readout', 'feature-rows', 'stats', 'logo-strip', 'quotes', 'plans', 'compare', 'questions', 'call-panel', 'notice' ].map( ( slug, index ) => [ `page-sections-${ index + 1 }.jpg`, slug ] ) );
 		} );
@@ -419,11 +400,31 @@ async function shop() {
 		await page.goto( origin + '/cart/' );
 	};
 
-	await picture( 'header-1.jpg', ( file ) => reader( HEADER, async ( page ) => {
+	await picture( 'header-1.jpg', ( file ) => reader( DESKTOP, async ( page ) => {
 		await fill( page, ids.timer );
 		await show( page, '/' );
 		await page.waitForTimeout( 1500 );
 		await page.locator( 'header' ).first().screenshot( file );
+	} ) );
+	/** The search panel, with something of two kinds in it. */
+	const search = async ( page ) => {
+		await page.addStyleTag( { content: 'input{caret-color:transparent!important}' } );
+		await page.locator( 'header [data-plastc-search]' ).click();
+		await page.keyboard.type( 'desk', { delay: 60 } );
+		await page.locator( 'dialog[open]' ).getByText( 'Desk Speaker' ).waitFor();
+		await page.waitForTimeout( 1000 );
+	};
+	await seen( 'header-2.jpg', '/', async ( page, file ) => {
+		await search( page );
+		const box = await page.locator( 'dialog[open]' ).boundingBox();
+		await page.screenshot( { ...file, clip: { x: 0, y: 0, width: 1280, height: box.y + box.height + 64 } } );
+	} );
+	await picture( 'header-3.jpg', ( file ) => reader( PHONE, async ( page, context ) => {
+		// The button that closes the panel is another one on a touch screen.
+		await ( await context.newCDPSession( page ) ).send( 'Emulation.setTouchEmulationEnabled', { enabled: true } );
+		await show( page, '/' );
+		await search( page );
+		await page.screenshot( file );
 	} ) );
 	await seen( 'small-screens-2.jpg', '/shop/', async ( page, file ) => {
 		await page.locator( 'header' ).getByRole( 'button', { name: /menu/i } ).click();
@@ -439,7 +440,7 @@ async function shop() {
 		await page.waitForTimeout( 1000 );
 		const top = await price.boundingBox();
 		await page.addStyleTag( { content: '.wc-block-product-template,.wp-block-woocommerce-product-collection{visibility:hidden}' } );
-		await page.screenshot( { ...file, clip: { x: 0, y: top.y - 24, width: 1400, height: 190 } } );
+		await page.screenshot( { ...file, clip: { x: 0, y: top.y - 24, width: 1280, height: 190 } } );
 	} );
 	await seen( 'product-page-1.jpg', '/product/tuner-radio/', async ( page, file ) => {
 		await page.locator( 'main .is-style-panel' ).first().screenshot( file );
@@ -499,7 +500,7 @@ async function shop() {
 				const [ { id } ] = await call( '/wp/v2/pages?slug=' + path.replaceAll( '/', '' ) );
 				await call( '/wp/v2/settings', 'POST', { page_on_front: id } );
 				await seen( 'open-your-shop-1.jpg', '/', async ( page, file ) => {
-					await page.screenshot( { ...file, fullPage: true, clip: { x: 0, y: 0, width: 1400, height: 1800 } } );
+					await page.screenshot( { ...file, fullPage: true, clip: { x: 0, y: 0, width: 1280, height: 1800 } } );
 				} );
 				await call( '/wp/v2/settings', 'POST', { page_on_front: before } );
 			}, { title: 'Store' } );
