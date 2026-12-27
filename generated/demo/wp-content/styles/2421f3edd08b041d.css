@@ -1,0 +1,6 @@
+
+:root :where(.wp-block-button.is-style-signal--4 .wp-block-button__link){background-color: var(--k-signal-color, var(--btn-fill, var(--wp--preset--color--signal)));color: var(--k-signal-text, var(--wp--preset--color--signal-ink));box-shadow: var(--wp--custom--shadow--color-raised);}:root :where(.wp-block-button.is-style-signal--4 .wp-block-button__link:active){box-shadow: var(--wp--custom--shadow--color-pressed);}
+:root :where(.wp-block-button.is-style-quiet--5 .wp-block-button__link){background-color: var(--btn-fill, transparent);color: var(--btn-text, var(--wp--preset--color--ink-2));box-shadow: none;}:root :where(.wp-block-button.is-style-quiet--5 .wp-block-button__link:active){box-shadow: var(--btn-shadow-pressed, var(--wp--preset--shadow--pressed));}
+:root :where(.wp-block-button.is-style-go--6 .wp-block-button__link){background-color: var(--btn-fill, var(--wp--preset--color--go));color: var(--wp--preset--color--go-ink);box-shadow: var(--wp--custom--shadow--go-raised);}:root :where(.wp-block-button.is-style-go--6 .wp-block-button__link:active){box-shadow: var(--wp--custom--shadow--color-pressed);}
+:root :where(.wp-block-button.is-style-danger--7 .wp-block-button__link){background-color: var(--btn-fill, var(--wp--preset--color--housing));color: var(--wp--preset--color--danger);}
+/*# sourceURL=block-style-variation-styles-inline-css */
