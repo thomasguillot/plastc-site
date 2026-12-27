@@ -1,0 +1,248 @@
+{
+	"name": "Plastc",
+	"version": "1.0.0",
+	"requires": "7.2",
+	"tested": "7.2",
+	"php": "8.3",
+	"patterns": [
+		{
+			"slug": "call-panel",
+			"title": "Call to action panel",
+			"description": "A panel with a heading and a line on the left, and the two buttons on the right.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "compare",
+			"title": "Compare table",
+			"description": "A large heading over a table that sets the choices side by side.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "feature-rows",
+			"title": "Feature rows",
+			"description": "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "footer",
+			"title": "Footer",
+			"description": "A fine line, then the site name and tagline beside columns of links, then a second fine line and the closing text.",
+			"categories": [
+				"footer"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "header",
+			"title": "Header",
+			"description": "Site title and a row of quiet navigation buttons on the left, a recessed search field on the right. It scrolls with the page.",
+			"categories": [
+				"header"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "hero-readout",
+			"title": "Hero with a readout panel",
+			"description": "A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "logo-strip",
+			"title": "Client names",
+			"description": "A row of client names between two fine lines, under a small label.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "navigation-overlay",
+			"title": "Navigation Overlay",
+			"description": "The small-screen menu as a floating panel: the site title and a close button, the menu in rows divided by fine lines, and a search field.",
+			"categories": [
+				"navigation"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "notice",
+			"title": "Notices",
+			"description": "Two alerts: good news, and something that went wrong.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "parts",
+			"title": "Style guide",
+			"description": "Most block styles of the theme on one page: buttons, labels, headings, panels, columns, fields, lists, quotes and tables.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "plans",
+			"title": "Plans",
+			"description": "Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "questions",
+			"title": "Questions",
+			"description": "A heading and a lead on the left, questions that open in place on the right.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "quotes",
+			"title": "Quotes",
+			"description": "Three short quotes in a row, divided by fine lines.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-best-sellers",
+			"title": "Shop: best sellers",
+			"description": "The four products that sell most, under a heading and a link to the shop.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-categories",
+			"title": "Shop: categories",
+			"description": "Every product category as a button, with its picture if it has one and the number of products.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-featured",
+			"title": "Shop: featured products",
+			"description": "Four products marked as featured, under a heading and a link to the shop.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-hero",
+			"title": "Shop: product hero",
+			"description": "The best-selling product as one wide panel: the name beside its picture, then a bar with the price, the stock and the button.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-home",
+			"title": "Shop: store home page",
+			"description": "A whole home page for a store: the hero, a sale band, new arrivals, the categories, and shipping and returns.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-new-arrivals",
+			"title": "Shop: new arrivals",
+			"description": "The four newest products, under a heading and a link to the shop.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-reviews",
+			"title": "Shop: reviews",
+			"description": "The latest product reviews, in two columns.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-sale-band",
+			"title": "Shop: sale band",
+			"description": "A band between two fine lines: a sale label, one line about the sale and a button to the shop.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "shop-shipping",
+			"title": "Shop: shipping and returns",
+			"description": "Three short columns divided by fine lines: shipping, returns and repairs.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		},
+		{
+			"slug": "stats",
+			"title": "Key figures",
+			"description": "A panel of key figures in LCD readouts, with the table they summarize.",
+			"categories": [
+				"plastc"
+			],
+			"inserter": true
+		}
+	],
+	"templates": [
+		"404",
+		"archive-product",
+		"archive",
+		"coming-soon",
+		"front-page",
+		"index",
+		"order-confirmation",
+		"page-cart",
+		"page-checkout",
+		"page-no-title",
+		"page",
+		"product-search-results",
+		"search",
+		"single-product",
+		"single"
+	],
+	"changelog": [
+		{
+			"version": "1.0.0",
+			"changes": [
+				"First version.",
+				"Light and Dark styles, block styles, eight templates and eleven patterns.",
+				"WooCommerce support: seven shop templates, nine shop patterns, a cart button and an account button in the header, and styles for the shop, the cart, the checkout and My account.",
+				"Right-to-left support. Shadows keep their direction in right-to-left languages.",
+				"A small-screen menu: a round button in the header opens a panel that slides in with the menu and the search field. The Navigation Overlay template part holds it.",
+				"Focus rings for links, buttons, fields and selects, which you can edit in the Styles panel.",
+				"Edges for forced-colors mode, where shadows are not drawn.",
+				"Accessibility pass: see accessibility.txt for what was tested and what was not."
+			]
+		}
+	]
+}

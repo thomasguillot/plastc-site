@@ -1,0 +1,13 @@
+{
+	"styles": [
+		{
+			"slug": "light",
+			"title": "Light"
+		},
+		{
+			"slug": "dark",
+			"title": "Dark"
+		}
+	],
+	"palettes": []
+}

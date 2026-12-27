@@ -1,0 +1,29 @@
+/* Written from the theme. Do not edit. */
+:root[data-style="dark"], [data-swatch][data-swatch="dark"] {
+	--wp--preset--shadow--raised: inset 0 1px 0 rgb(255 248 235 / 0.136), inset 0 -1px 0 rgb(0 0 0 / 0.182), 0 1px 1px rgb(0 0 0 / 0.416), 0 2px 4px -1px rgb(0 0 0 / 0.312), 2px 7px 16px -4px rgb(0 0 0 / 0.52), -3px -3px 8px rgb(255 248 235 / 0.088);
+	--wp--preset--shadow--pressed: inset 0 2px 6px rgb(0 0 0 / 0.988), inset 0 1px 1px rgb(0 0 0 / 0.676), 0 1px 0 rgb(255 248 235 / 0.112);
+	--wp--preset--shadow--recessed: inset 0 0 0 1px rgb(0 0 0 / 0.55), inset 0 1px 2px rgb(0 0 0 / 0.364), inset 1px 3px 7px -2px rgb(0 0 0 / 0.416), 0 1px 0 rgb(255 248 235 / 0.128);
+	--wp--preset--shadow--seam: inset 0 1px 0 rgb(255 248 235 / 0.096), 0 1px 0 rgb(255 248 235 / 0.088);
+	--wp--custom--k--sh: 0 0 0;
+	--wp--custom--k--hl: 255 248 235;
+	--wp--custom--k--sh-a: 2.6;
+	--wp--custom--k--hl-a: 0.16;
+	--wp--custom--color-scheme: dark;
+	--wp--preset--color--housing: #2b2a27;
+	--wp--preset--color--housing-up: #343330;
+	--wp--preset--color--housing-down: #21201c;
+	--wp--preset--color--well: #171613;
+	--wp--preset--color--ink: #f0ede6;
+	--wp--preset--color--ink-2: #dbd7cf;
+	--wp--preset--color--ink-3: #a9a398;
+	--wp--preset--color--seam: rgb(0 0 0 / 0.42);
+	--wp--preset--color--edge: rgb(0 0 0 / 0.55);
+	--wp--preset--color--danger: #fbbcb2;
+	--wp--preset--color--ok: #9fd08f;
+	--wp--preset--color--lamp-warn: #e9a23a;
+	--wp--preset--color--lamp-danger: #ef5a4a;
+	--wp--preset--color--lcd: #1f281a;
+	--wp--preset--color--lcd-ink: #c8e2a4;
+	--wp--preset--color--lcd-dim: #b3ca97;
+	--wp--preset--color--focus: #f0ede6;
+}
