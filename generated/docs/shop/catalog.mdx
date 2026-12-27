@@ -1,0 +1,34 @@
+---
+title: "The catalog"
+description: "How the shop page and the category pages work, and how to change the filters."
+path: "shop/catalog"
+source: "docs/shop/catalog.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+
+This page is for shop owners.
+
+The shop page, and each category, tag, brand and attribute, has a panel across the top with the name, the number of results, the filters and the sorting. The products are wide panels, two to a row.
+
+<Shot name="catalog-1" alt="The shop: a panel with its name, the number of results, filter buttons and sorting, above products two to a row" />
+
+## The filters
+
+There is a button for each category, and buttons that open the price, the rating, the stock and your first three product attributes, such as a color. A filter with nothing to offer does not show. On small screens WooCommerce lists the filters in a panel of its own.
+
+<Shot name="catalog-2" alt="A price filter open below its button" />
+
+## Keep a filter always open
+
+1. Go to **Appearance**, **Editor**, **Templates** and open **Product Catalog**.
+2. Click the filters and choose **Edit pattern**.
+3. Click one filter. The **Block** tab of the sidebar shows its **Styles** panel.
+4. Pick **Default**. **Key** is the button.
+5. Choose **Save**.
+
+<Shot name="catalog-3" alt="A filter selected in the editor with the styles Default and Key in the sidebar" />
+
+After you save this template, a new attribute does not get a filter by itself. Add an attribute filter block for it, or reset the template.
+
+Product search has a template of its own, **Product Search Results**. Change it the same way.

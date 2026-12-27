@@ -1,0 +1,95 @@
+---
+title: "How the theme is built"
+description: "Where things are, and what writes what."
+path: "developers/structure"
+source: "docs/developers/structure.md"
+---
+
+This page is for developers. After it, you can find the file behind anything you see, and change it without the next build undoing your work.
+
+## Two scripts write part of it
+
+There is no bundler. The folder is the theme. Some files come from two Python scripts:
+
+| Script | Writes |
+| --- | --- |
+| `bin/build-theme-json.py` | `theme.json`, `styles/dark.json` and the button styles in `styles/blocks/` |
+| `bin/build-patterns.py` | The inserter patterns in `patterns/`: the page sections and the nine `shop-*` ones |
+
+Do not edit those files by hand. Change the script, then run it from the theme folder:
+
+```sh
+npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patterns.py
+```
+
+They need Python 3.10 or later and nothing else.
+
+Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `assets/css/`, the templates, the parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns.
+
+## Where to look
+
+- **A color, font, size or space:** `bin/build-theme-json.py`.
+- **The blocks on a page:** the pattern behind its template. A template is one line that points to a `hidden-*` pattern.
+- **Something `theme.json` cannot express:** `style.css`. The gradients, hover and press of buttons are there.
+- **Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`. The button styles are `theme.json` partials.
+- **The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `functions.php` drops the shop patterns and hides the shop templates, so a page named Cart stays an ordinary page.
+
+## Where the look comes from
+
+The token values come from `plastc.css` in the [Plastc library](https://github.com/thomasguillot/plastc-tailwind). When the library changes, update the values at the top of `bin/build-theme-json.py`, the matching recipes in `style.css` and the looks in `tests/plastc-buttons.json`.
+
+The parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch.
+
+## Depth
+
+Every part sits at one of four depths, as in the library:
+
+- **Plane**: the housing and every layout container. Flush, and separated by a molded seam (a hairline and a highlight lip), never by a shadow.
+- **Raised**: only parts you press, such as buttons and keys.
+- **Recessed**: only parts that hold input or output, such as fields, wells and readouts.
+- **Float**: only overlays, such as submenus.
+
+Shadows are built from a light at the top left. Colors come from the `theme.json` palette and the `--wp--custom--k--*` tokens, so a style only swaps values.
+
+## Button colors
+
+The theme's buttons are opaque gradients. A color chosen on a button, in Styles or in a child theme's `theme.json` gets translucent light and shade on top instead (`--k-shade` in `style.css`). `plastc_enqueue_button_colors()` in `functions.php` finds these buttons and prints the rule. A color for all buttons leaves Signal, Go, Quiet and Danger as they are. The main shop buttons follow the colors of the Signal style. In the editors every button gets the translucent light, so a color shows before it is saved.
+
+## Layouts
+
+The parts of the layouts are shared, so change them in one place:
+
+| Part | Where it is used | Pattern or style |
+| --- | --- | --- |
+| Console | Shop, categories, tags, attributes and product search | `hidden-shop-archive`, `hidden-shop-search`, `hidden-shop-filters` |
+| Shelves | The products under the console, two to a row | `hidden-shop-shelves`, `hidden-shop-card` |
+| Rack | Related products, upsells and the shop patterns | `hidden-shop-row` |
+| Device and deck | Single product and the product hero | `.plastc-device` |
+| Log | Posts page, archives, search results and the posts under an article | `hidden-post-log`, `hidden-post-row` |
+| Cover | The top of an article | `hidden-single` |
+| Receipt | Order summary and order totals | `assets/css/woocommerce-checkout.css` |
+
+An article and a product show a lead under the title only if they have an excerpt. `plastc_hide_generated_lead()` looks for the class `plastc-lead` on the Excerpt block. The newest post becomes a large panel with CSS alone: every post in the log has the same markup.
+
+## The shop
+
+- Type, colors and borders of the shop blocks are in `SHOP` in `bin/build-theme-json.py`. Shadows, states, layout and the pages WooCommerce prints without blocks are in `assets/css/`: `woocommerce.css` loads on every page, `woocommerce-checkout.css` on the cart, checkout and order confirmation, and `woocommerce-account.css` on those, My account and order tracking.
+- `patterns/header.php` and `patterns/navigation-overlay.php` print the shop buttons only when WooCommerce is active. A header saved in the Site Editor keeps what it had.
+- One template, `archive-product`, serves the shop, categories, tags, brands and attributes: WooCommerce falls back to it for each.
+- A filter in the **Key** block style sits behind a button: `plastc_render_filter_key()` turns its heading into a button and the rest into a native popover, so there is no script. Up to 781px wide, WooCommerce lists the filters in its overlay and the stylesheet hides the buttons. The overlay's width comes from `settings.viewport.tablet` in `theme.json`; change both together.
+- In `patterns/hidden-shop-product.php` the gallery thumbnails come before the large picture, and the stylesheet places them after it. Keep that order: WooCommerce 11.4 moves the focus from the thumbnails to the picture on Tab, and in the other order the keyboard cannot leave the gallery.
+- WooCommerce scrolls the gallery by the width of the whole picture area, so show one picture at a time there.
+- The accordion after the specifications is empty on purpose. WooCommerce adds the tabs of other plugins to it, and the stylesheet hides it when there are none.
+- Related products leave out the upsells, which have their own list. See `plastc_related_products_without_upsells()`.
+
+## Add a pattern
+
+Write a function in `bin/build-patterns.py` with the blocks of `bin/block_markup.py` and add it to `PATTERNS`. To write one by hand instead, start its name with `hidden-`, or add the name to the list in `bin/check-generated.sh`. After you remove or rename one, delete the old file; `npm run test:generated` names it.
+
+The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after you edit that file.
+
+## Work on it
+
+While you work on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. Otherwise WordPress keeps the old ones in its cache.
+
+`demo/` holds a site to work on, described in [its README](https://github.com/thomasguillot/plastc/blob/main/demo/README.md). The checks are in [Development](https://github.com/thomasguillot/plastc/blob/main/README.md#development).

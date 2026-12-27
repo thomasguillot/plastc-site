@@ -1,0 +1,78 @@
+---
+title: "Make a child theme"
+description: "Change Plastc for one site, and keep getting its updates."
+path: "developers/child-theme"
+source: "docs/developers/child-theme.md"
+---
+
+This page is for developers. After it, you have a child theme with its own CSS, colors and patterns.
+
+You may not need one. Colors, menus, templates and patterns can all be changed in the editor, and an update leaves those changes alone. Use a child theme to keep changes in files, or to add code.
+
+## 1. Two files
+
+Make a folder in `wp-content/themes/`, such as `harbor`, with a `style.css`:
+
+```css
+/*
+Theme Name: Harbor
+Template: plastc
+Version: 1.0.0
+*/
+
+.plastc-header .wp-block-site-title {
+	text-transform: uppercase;
+}
+```
+
+Plastc loads its own stylesheet, but not yours. Add a `functions.php`:
+
+```php
+<?php
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'harbor', get_stylesheet_uri(), array( 'plastc-style' ), wp_get_theme()->get( 'Version' ) );
+	}
+);
+```
+
+Activate it under **Appearance**, **Themes**. Plastc must stay installed.
+
+## 2. Settings
+
+Add a `theme.json` with only what you change. WordPress takes the rest from Plastc. This squares the buttons:
+
+```json
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"styles": {
+		"elements": {
+			"button": { "border": { "radius": "10px" } }
+		}
+	}
+}
+```
+
+A palette is the exception. A list of colors replaces the whole list, so copy all of them from Plastc's `theme.json` and then change them.
+
+## 3. A style of your own
+
+Put a file in `styles/`, such as `harbor.json`, with a `title`. It appears under **Browse styles** beside Plastc's. Copy the palette, again in full. For a dark one, start from Plastc's `styles/dark.json`, which also holds the shadows that suit a dark page.
+
+## 4. Templates and patterns
+
+A file of your own wins over Plastc's:
+
+- `patterns/footer.php` with the line `Slug: plastc/footer` replaces the footer.
+- `patterns/hidden-front-page.php`, with its `Slug` line kept, replaces the home page layout.
+- `templates/page.html` replaces the page template.
+
+WordPress caches the list of patterns, so a new file does not show at once. While you work, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. When you publish, raise the `Version` in `style.css`.
+
+Change as few as you can. A file that you copy no longer gets Plastc's fixes.
+
+## 5. PHP
+
+Each function in Plastc's `functions.php` and `inc/woocommerce.php` is only defined if it does not exist yet, and a child theme loads first. So you can write your own version under the same name. Functions can change between versions, so test after an update.

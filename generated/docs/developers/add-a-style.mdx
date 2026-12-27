@@ -1,0 +1,58 @@
+---
+title: "Add a style"
+description: "Make a third style that passes the same checks as the others."
+path: "developers/add-a-style"
+source: "docs/developers/add-a-style.md"
+---
+
+This page is for developers who work on the theme itself. For one site, a [child theme](/developers/child-theme/) is the better place. The example here adds a style named Harbor, with a cooler page and a blue main button.
+
+Everything happens in `bin/build-theme-json.py`.
+
+## 1. The colors
+
+A style has every color of the palette, and the values that shadows are built from. Start from a copy of `K["light"]` or `K["dark"]` and change what you need. Put this before `def write`:
+
+```python
+harbor = dict(K["light"], **{"housing": "#d5dade", "signal": "#1d4fa8", "signal-up": "#245cbd"})
+harbor_style = {
+    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "version": 3,
+    "title": "Harbor",
+    "settings": {
+        "color": {"palette": palette(harbor)},
+        "custom": custom(harbor),
+        "shadow": {"presets": shadows(harbor)},
+    },
+}
+```
+
+In `K`, `sh` and `hl` are the colors of the shadow and the light, `sh-a` and `hl-a` how strong they are, `scheme` is `light` or `dark` for the browser's own controls, and `scrim` is what covers the page behind a panel.
+
+## 2. Write the file
+
+Below the line that writes `dark.json`, add:
+
+```python
+write(os.path.join(out, "styles", "harbor.json"), harbor_style)
+```
+
+## 3. Build and check
+
+The checks need the tools in [Development](https://github.com/thomasguillot/plastc/blob/main/README.md#development).
+
+```sh
+npm run build
+npm run test:contrast
+npm run test:schemas
+```
+
+`test:contrast` reads every file in `styles/`, so it checks the new one too: 4.5:1 for text, 3:1 for focus rings. It names the pairs that are too weak.
+
+## 4. Look at it
+
+Go to **Appearance**, **Editor**, **Styles**, **Browse styles** and pick it. Check the **Style guide** pattern, a post, the list of posts and, with WooCommerce, the catalog and a product.
+
+## 5. Say it
+
+Update what counts the styles: [Light and dark](/styles/light-and-dark/), `readme.txt` and `accessibility.txt`.
