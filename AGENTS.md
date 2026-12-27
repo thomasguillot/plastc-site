@@ -19,7 +19,7 @@ A draft lands in `dist-draft/` and has a page with every component at `/draft/co
 | `family.json` | The sites that this one knows, and which are out. The same file in each of them |
 | `look.mjs` | The design: tokens that point to values of the theme |
 | `mark.svg`, `mark-dark.svg` | The mark in the header, for the Light and for the Dark style. `look.css` says which one shows |
-| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The browser tab and the home screen. All five come from the site of the Plastc library, `site/public/` in its repository |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The browser tab and the home screen. All five come from the site of the Plastc library, `site/public/` in its repository. `favicon.svg` keeps only the light cap, because the dark one cannot be seen on a dark tab |
 | `src/pages/index.astro` | The home page |
 | `images/` | The pictures of the documentation, and the social image |
 | `mark.svg` | The mark in the header, and the icon |
