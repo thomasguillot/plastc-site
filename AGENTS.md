@@ -116,5 +116,6 @@ A change to a component, the layout or a check belongs in that package, because 
 - Write in US English, in short, plain sentences. No hype, no em dashes, no invented numbers, no testimonials.
 - What the home page shows of the theme is `parts` in `site.config.mjs`: patterns, with a selector for the live parts. They live in a shadow root, so their styles and those of the page do not touch, and they take the values of the page.
 - A visitor can try the styles of the theme on the whole site, until the tab closes.
+- The site in every picture is called Plastc. Take every window 1280 by 900 pixels at density 2, a phone 390 by 844 at 2, and the header in the editor 1440 wide.
 - Every company, person and shop is made up. Never name or hint at a real one.
 - The site has no About page, because it has no approved words for one.

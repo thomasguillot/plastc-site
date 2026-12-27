@@ -57,11 +57,40 @@ Add a `theme.json` with only what you change. WordPress takes the rest from Plas
 
 A palette is the exception. A list of colors replaces the whole list, so copy all of them from Plastc's `theme.json` and then change them.
 
-## 3. A style of your own
+## 3. Motion
+
+Everything that moves takes its time and its curve from `settings.custom.motion`. Name only what you change. This opens the menu and the cart faster:
+
+```json
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"custom": {
+			"motion": { "large": "200ms" }
+		}
+	}
+}
+```
+
+| Name | Value | What it is for |
+| --- | --- | --- |
+| `press` | `160ms` | Buttons that go down when somebody presses them |
+| `hover` | `125ms` | Colors that change under a mouse |
+| `small` | `200ms` | Submenus, filter panels, the arrows of details and notices of the shop that appear |
+| `large` | `300ms` | The menu on small screens, the cart, and the way back to the top |
+| `leave` | `150ms` | The cart, filter panels and notices of the shop when they go away |
+| `spin` | `700ms` | One turn of the mark that shows while something loads |
+| `easeOut` | `cubic-bezier(0.23, 1, 0.32, 1)` | The curve of nearly everything |
+| `easeDrawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | The curve of the menu panel and the cart |
+
+In CSS, write `var(--wp--custom--motion--press)`, or `var(--wp--custom--motion--ease-out)` for `easeOut`. For visitors who ask for less motion, Plastc sets the first five to `0ms`, so CSS of yours that uses them stops as well.
+
+## 4. A style of your own
 
 Put a file in `styles/`, such as `harbor.json`, with a `title`. It appears under **Browse styles** beside Plastc's. Copy the palette, again in full. For a dark one, start from Plastc's `styles/dark.json`, which also holds the shadows that suit a dark page.
 
-## 4. Templates and patterns
+## 5. Templates and patterns
 
 A file of your own wins over Plastc's:
 
@@ -73,6 +102,6 @@ WordPress caches the list of patterns, so a new file does not show at once. Whil
 
 Change as few as you can. A file that you copy no longer gets Plastc's fixes.
 
-## 5. PHP
+## 6. PHP
 
 Each function in Plastc's `functions.php` and `inc/woocommerce.php` is only defined if it does not exist yet, and a child theme loads first. So you can write your own version under the same name. Functions can change between versions, so test after an update.

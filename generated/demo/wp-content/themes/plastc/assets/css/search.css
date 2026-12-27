@@ -135,6 +135,7 @@ html:has(.plastc-search[data-scrollbar][open]) {
 	color: var(--k-ink-2);
 	font: inherit;
 	cursor: pointer;
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease, translate var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out), scale var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -320,51 +321,19 @@ html:has(.plastc-search[data-scrollbar][open]) {
 
 @media (prefers-reduced-motion: no-preference) {
 
-	.plastc-search,
-	.plastc-search::backdrop {
-		opacity: 0;
-		transition: opacity 0.12s var(--k-ease-out), scale 0.12s var(--k-ease-out), overlay 0.12s allow-discrete, display 0.12s allow-discrete;
-	}
-
-	.plastc-search[open],
-	.plastc-search[open]::backdrop {
-		opacity: 1;
-		transition-duration: 0.18s;
-	}
-
-	.plastc-search-body {
-		transition: height 0.18s var(--k-ease-out), margin-block-end 0.18s var(--k-ease-out);
-	}
-
-	.plastc-search-close {
-		transition: color 0.12s ease, background-color 0.12s ease;
-	}
-
 	.plastc-search-close:active {
 		translate: 0 1px;
 		scale: 0.985;
 	}
 
 	.plastc-search[data-looking] .plastc-search-icon {
-		animation: plastc-search-spin 0.7s linear infinite;
+		animation: plastc-search-spin var(--wp--custom--motion--spin) linear infinite;
 	}
 
 	@keyframes plastc-search-spin {
 
 		to {
 			rotate: 1turn;
-		}
-	}
-
-	@starting-style {
-
-		.plastc-search[open] {
-			opacity: 0;
-			scale: 0.96;
-		}
-
-		.plastc-search[open]::backdrop {
-			opacity: 0;
 		}
 	}
 }

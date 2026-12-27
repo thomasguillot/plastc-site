@@ -241,6 +241,7 @@
 				"A search button in the header that opens a panel, with results while you type: pages, posts, and products with their prices.",
 				"A small-screen menu: a round button in the header opens a panel that slides in with the menu. The Navigation Overlay template part holds it.",
 				"Focus rings for links, buttons, fields and selects, which you can edit in the Styles panel.",
+				"One set of times and curves for everything that moves, in theme.json. With reduced motion set on the device, nothing slides or turns.",
 				"Edges for forced-colors mode, where shadows are not drawn.",
 				"Accessibility pass: see accessibility.txt for what was tested and what was not."
 			]

@@ -1183,7 +1183,7 @@
 				},
 				{
 					"heading": "what-the-theme-does",
-					"content": "Presses and the menu's slide only run if the visitor has not asked for reduced motion."
+					"content": "Nothing slides, grows or scrolls by itself for visitors who ask their device for less motion. Menus, the cart and the way back to the top are there at once. Only marks that something loads still pulse."
 				},
 				{
 					"heading": "what-the-theme-does",
@@ -2264,6 +2264,14 @@
 					"content": "The look follows the command menu of the library: a floating panel with a field and a list of results set into it."
 				},
 				{
+					"heading": "motion",
+					"content": "Times and curves are in `MOTION` in `bin/build-theme-json.py`, which writes them to `settings.custom.motion`. Make a child theme says what each is for, under Motion. `style.css` sets the times to zero for visitors who ask for less motion, so a new transition needs no rule of its own when it uses them. The search never moves."
+				},
+				{
+					"heading": "motion",
+					"content": "`assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `plastc_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address and the keyboard focus are as without the script. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left."
+				},
+				{
 					"heading": "button-colors",
 					"content": "The theme's buttons are opaque gradients. A color chosen on a button, in Styles or in a child theme's `theme.json` gets translucent light and shade on top instead (`--k-shade` in `style.css`). `plastc_enqueue_button_colors()` in `functions.php` finds these buttons and prints the rule. A color for all buttons leaves Signal, Go, Quiet and Danger as they are. The main shop buttons follow the colors of the Signal style. In the editors every button gets the translucent light, so a color shows before it is saved."
 				},
@@ -2379,6 +2387,10 @@
 				{
 					"id": "the-search",
 					"content": "The search"
+				},
+				{
+					"id": "motion",
+					"content": "Motion"
 				},
 				{
 					"id": "button-colors",
@@ -2507,35 +2519,83 @@
 					"content": "A palette is the exception. A list of colors replaces the whole list, so copy all of them from Plastc's `theme.json` and then change them."
 				},
 				{
-					"heading": "3-a-style-of-your-own",
+					"heading": "3-motion",
+					"content": "Everything that moves takes its time and its curve from `settings.custom.motion`. Name only what you change. This opens the menu and the cart faster:"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name    | Value   | What it is for                                  |\n| ------- | ------- | ----------------------------------------------- |\n| `press` | `160ms` | Buttons that go down when somebody presses them |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name    | Value   | What it is for                   |\n| ------- | ------- | -------------------------------- |\n| `hover` | `125ms` | Colors that change under a mouse |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name    | Value   | What it is for                                                                     |\n| ------- | ------- | ---------------------------------------------------------------------------------- |\n| `small` | `200ms` | Submenus, filter panels, the arrows of details and notices of the shop that appear |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name    | Value   | What it is for                                                   |\n| ------- | ------- | ---------------------------------------------------------------- |\n| `large` | `300ms` | The menu on small screens, the cart, and the way back to the top |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name    | Value   | What it is for                                                    |\n| ------- | ------- | ----------------------------------------------------------------- |\n| `leave` | `150ms` | The cart, filter panels and notices of the shop when they go away |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name   | Value   | What it is for                                        |\n| ------ | ------- | ----------------------------------------------------- |\n| `spin` | `700ms` | One turn of the mark that shows while something loads |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name      | Value                            | What it is for                 |\n| --------- | -------------------------------- | ------------------------------ |\n| `easeOut` | `cubic-bezier(0.23, 1, 0.32, 1)` | The curve of nearly everything |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name         | Value                            | What it is for                           |\n| ------------ | -------------------------------- | ---------------------------------------- |\n| `easeDrawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | The curve of the menu panel and the cart |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "In CSS, write `var(--wp--custom--motion--press)`, or `var(--wp--custom--motion--ease-out)` for `easeOut`. For visitors who ask for less motion, Plastc sets the first five to `0ms`, so CSS of yours that uses them stops as well."
+				},
+				{
+					"heading": "4-a-style-of-your-own",
 					"content": "Put a file in `styles/`, such as `harbor.json`, with a `title`. It appears under **Browse styles** beside Plastc's. Copy the palette, again in full. For a dark one, start from Plastc's `styles/dark.json`, which also holds the shadows that suit a dark page."
 				},
 				{
-					"heading": "4-templates-and-patterns",
+					"heading": "5-templates-and-patterns",
 					"content": "A file of your own wins over Plastc's:"
 				},
 				{
-					"heading": "4-templates-and-patterns",
+					"heading": "5-templates-and-patterns",
 					"content": "`patterns/footer.php` with the line `Slug: plastc/footer` replaces the footer."
 				},
 				{
-					"heading": "4-templates-and-patterns",
+					"heading": "5-templates-and-patterns",
 					"content": "`patterns/hidden-front-page.php`, with its `Slug` line kept, replaces the home page layout."
 				},
 				{
-					"heading": "4-templates-and-patterns",
+					"heading": "5-templates-and-patterns",
 					"content": "`templates/page.html` replaces the page template."
 				},
 				{
-					"heading": "4-templates-and-patterns",
+					"heading": "5-templates-and-patterns",
 					"content": "WordPress caches the list of patterns, so a new file does not show at once. While you work, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. When you publish, raise the `Version` in `style.css`."
 				},
 				{
-					"heading": "4-templates-and-patterns",
+					"heading": "5-templates-and-patterns",
 					"content": "Change as few as you can. A file that you copy no longer gets Plastc's fixes."
 				},
 				{
-					"heading": "5-php",
+					"heading": "6-php",
 					"content": "Each function in Plastc's `functions.php` and `inc/woocommerce.php` is only defined if it does not exist yet, and a child theme loads first. So you can write your own version under the same name. Functions can change between versions, so test after an update."
 				}
 			],
@@ -2549,16 +2609,20 @@
 					"content": "2. Settings"
 				},
 				{
-					"id": "3-a-style-of-your-own",
-					"content": "3. A style of your own"
+					"id": "3-motion",
+					"content": "3. Motion"
 				},
 				{
-					"id": "4-templates-and-patterns",
-					"content": "4. Templates and patterns"
+					"id": "4-a-style-of-your-own",
+					"content": "4. A style of your own"
 				},
 				{
-					"id": "5-php",
-					"content": "5. PHP"
+					"id": "5-templates-and-patterns",
+					"content": "5. Templates and patterns"
+				},
+				{
+					"id": "6-php",
+					"content": "6. PHP"
 				}
 			]
 		}
