@@ -3,7 +3,6 @@ import { defineSite } from 'documentation-site/config';
 // The name, the address, the tagline and the port are in family.json, which the other sites have too.
 export default defineSite( {
 	slug: 'plastc',
-	kind: 'theme',
 	repository: 'https://github.com/thomasguillot/plastc',
 	scheme: 'light',
 	social: 'Plastc: A site you want to press, beside a panel with a readout and raised buttons',

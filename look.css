@@ -1,0 +1,4 @@
+:root[data-style="dark"] {
+	--mark-light: none;
+	--mark-dark: block;
+}

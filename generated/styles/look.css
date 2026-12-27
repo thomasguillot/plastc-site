@@ -142,6 +142,8 @@
 	--wp--preset--color--focus: #1f1d1a;
 }
 :root, [data-swatch] {
+	--mark-light: block;
+	--mark-dark: none;
 	--font-text: var(--wp--preset--font-family--sans);
 	--font-ui: var(--wp--preset--font-family--sans);
 	--font-mono: var(--wp--preset--font-family--mono);
@@ -176,6 +178,8 @@
 	--wordmark-foreground: var(--foreground);
 	--foot-name-height: 11rem;
 	--wordmark-inset: 0rem;
+	--mark-size: 2.5rem;
+	--mark-room: 0.375rem;
 	--menu-font: var(--wp--preset--font-family--sans);
 	--menu-size: var(--wp--preset--font-size--label);
 	--menu-weight: 700;
