@@ -1,9 +1,10 @@
 /**
  * Scrolls to the top when a visitor follows a Back to top link in the footer.
  *
- * The browser makes its own jump first, so the address, the history and the
- * keyboard focus are as without this script. The page then moves over the last
- * two screens only, in the time and along the curve of a large thing that opens.
+ * The browser makes its own jump first, so the address and the history are as
+ * without this script. The page then moves over the last two screens only, in
+ * the time and along the curve of a large thing that opens. With reduced motion
+ * that time is zero.
  */
 
 const LINK = 'footer.wp-block-template-part a:is([href="#"], [href="#top"])';
@@ -19,21 +20,19 @@ const milliseconds = ( time ) =>
 	parseFloat( time ) * ( time.endsWith( 'ms' ) ? 1 : 1000 ) || 0;
 
 document.addEventListener( 'click', ( event ) => {
-	const duration = milliseconds( value( 'large' ) );
 	if (
 		! event.target.closest?.( LINK ) ||
 		event.defaultPrevented ||
 		event.ctrlKey ||
 		event.metaKey ||
-		event.shiftKey ||
-		! duration
+		event.shiftKey
 	) {
 		return;
 	}
 
 	const start = Math.min( window.scrollY, SCREENS * window.innerHeight );
 	const clock = document.documentElement.animate( null, {
-		duration,
+		duration: milliseconds( value( 'large' ) ),
 		easing: value( 'ease-out' ) || 'ease-out',
 	} );
 	const visitor = new AbortController();
@@ -49,10 +48,6 @@ document.addEventListener( 'click', ( event ) => {
 	}
 
 	const move = () => {
-		// A listener that runs after this one can cancel the click too.
-		if ( event.defaultPrevented ) {
-			stop();
-		}
 		if ( visitor.signal.aborted ) {
 			return;
 		}
@@ -67,5 +62,16 @@ document.addEventListener( 'click', ( event ) => {
 			visitor.abort();
 		}
 	};
-	window.requestAnimationFrame( move );
+	window.requestAnimationFrame( () => {
+		// A listener that runs after this one can cancel the click too.
+		if ( event.defaultPrevented ) {
+			stop();
+			return;
+		}
+		// The Tab key goes on from what had the focus last, so its next stop is the first link of the page.
+		document.body.tabIndex = -1;
+		document.body.focus( { preventScroll: true } );
+		document.body.removeAttribute( 'tabindex' );
+		move();
+	} );
 } );

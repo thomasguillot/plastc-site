@@ -374,6 +374,7 @@ html:has(.plastc-search[data-scrollbar][open]) {
 	gap: 0;
 	box-sizing: border-box;
 	width: 40px !important;
+	min-width: 0 !important;
 	height: 40px !important;
 	padding: 0;
 	border: 0;

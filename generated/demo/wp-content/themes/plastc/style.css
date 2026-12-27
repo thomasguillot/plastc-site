@@ -1390,6 +1390,15 @@ p.is-style-hint {
 	.plastc-header .wp-block-group:has(> .wp-block-navigation) {
 		flex: 1 1 100%;
 	}
+
+	.plastc-header > .wp-block-group:has(> .wp-block-search.is-style-icon) {
+		flex-wrap: nowrap;
+	}
+
+	.plastc-header > .wp-block-group > .wp-block-group:has(> .wp-block-navigation):has(+ .wp-block-search.is-style-icon) {
+		flex: 1 1 0;
+		min-width: 0;
+	}
 }
 
 .wp-block-navigation__responsive-container-open {

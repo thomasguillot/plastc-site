@@ -59,6 +59,7 @@ The search icon is the core Search block with the **Icon** block style, `is-styl
 | --- | --- |
 | `inc/search.php` | Turns the block into a button, and prints the dialogs in the footer of the page |
 | `assets/js/search.js` | A script module: opens the dialog, asks for results, handles the keys |
+| `assets/js/search-editor.js` | Lets the field of an earlier header, which is hidden on phones, show as a button |
 | `assets/css/search.css` | The button, the dialog, and the icon in the editor |
 
 The script and the stylesheet load only on pages with such a block. The button submits an empty search to the search page. The script takes over when it has loaded, so the icon works without it.
@@ -104,7 +105,7 @@ The look follows the command menu of the library: a floating panel with a field 
 
 Times and curves are in `MOTION` in `bin/build-theme-json.py`, which writes them to `settings.custom.motion`. [Make a child theme](/developers/child-theme/) says what each is for, under Motion. `style.css` sets the times to zero for visitors who ask for less motion, so a new transition needs no rule of its own when it uses them. The search never moves.
 
-`assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `plastc_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address and the keyboard focus are as without the script. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left.
+`assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `plastc_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address is as without the script. The next press of the Tab key goes to the first link of the page. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left.
 
 ## Button colors
 

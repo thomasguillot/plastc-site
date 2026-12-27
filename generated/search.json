@@ -714,19 +714,15 @@
 				},
 				{
 					"heading": "if-your-header-has-no-button",
-					"content": "Open **Header**. In the sidebar, under **Design**, click **Header**."
+					"content": "Open **Header** and click the search field."
 				},
 				{
 					"heading": "if-your-header-has-no-button",
-					"content": "Your menu, logo and title are still there. Other blocks you added are not, so put them back."
+					"content": "In the sidebar, open **Styles**, the half-filled circle, and choose **Icon**."
 				},
 				{
 					"heading": "if-your-header-has-no-button",
 					"content": "Choose **Save**."
-				},
-				{
-					"heading": "if-your-header-has-no-button",
-					"content": "It is not enough to choose the **Icon** style for the old field. That field is hidden on phones, and so is a button made from it."
 				},
 				{
 					"heading": "get-the-themes-header-back",
@@ -2224,6 +2220,11 @@
 				},
 				{
 					"heading": "the-search",
+					"content": "| File                         | What it holds                                                                    |\n| ---------------------------- | -------------------------------------------------------------------------------- |\n| `assets/js/search-editor.js` | Lets the field of an earlier header, which is hidden on phones, show as a button |",
+					"table": "table-1"
+				},
+				{
+					"heading": "the-search",
 					"content": "| File                    | What it holds                                      |\n| ----------------------- | -------------------------------------------------- |\n| `assets/css/search.css` | The button, the dialog, and the icon in the editor |",
 					"table": "table-1"
 				},
@@ -2269,7 +2270,7 @@
 				},
 				{
 					"heading": "motion",
-					"content": "`assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `plastc_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address and the keyboard focus are as without the script. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left."
+					"content": "`assets/js/back-to-top.js` is a script module for the **Back to top** link. It loads only on pages whose footer has a link to `#` or `#top`: `plastc_enqueue_back_to_top()` in `functions.php` looks for one. The browser makes its own jump first, so the address is as without the script. The next press of the Tab key goes to the first link of the page. The script then covers the last two screens in the time `large`. A wheel, a touch or a key stops it. With less motion, only the jump is left."
 				},
 				{
 					"heading": "button-colors",
@@ -2666,6 +2667,10 @@
 				{
 					"heading": "change-the-theme",
 					"content": "Before a larger change, open an issue. It saves you work that may not fit."
+				},
+				{
+					"heading": "change-the-theme",
+					"content": "AGENTS.md has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, and how to take a picture."
 				},
 				{
 					"heading": "change-the-theme",
