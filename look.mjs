@@ -110,7 +110,7 @@ export default {
 		'button-hover-background': 'var(--k-tint) border-box',
 		'button-hover-foreground': 'var(--primary-foreground)',
 		'button-hover-line': '1px solid transparent',
-		'button-hover-shadow': custom( 'shadow--color-raised-hover' ),
+		'button-hover-shadow': custom( 'shadow--raised-hover' ),
 		'button-pressed-background': 'var(--primary)',
 		'button-pressed-shadow': custom( 'shadow--color-pressed' ),
 		'button-press-scale': '0.985',

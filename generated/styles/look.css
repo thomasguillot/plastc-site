@@ -83,7 +83,6 @@
 	--wp--custom--shadow--raised-hover: inset 0 1px 0 rgb(var(--wp--custom--k--hl) / calc(1 * var(--wp--custom--k--hl-a))), inset 0 -1px 0 rgb(var(--wp--custom--k--sh) / calc(0.07 * var(--wp--custom--k--sh-a))), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.18 * var(--wp--custom--k--sh-a))), 0 2px 5px -1px rgb(var(--wp--custom--k--sh) / calc(0.14 * var(--wp--custom--k--sh-a))), 2px 8px 18px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.7 * var(--wp--custom--k--hl-a)));
 	--wp--custom--shadow--color-raised: inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.2 * var(--wp--custom--k--sh-a))), 0 2px 4px -1px rgb(var(--wp--custom--k--sh) / calc(0.16 * var(--wp--custom--k--sh-a))), 2px 7px 16px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.5 * var(--wp--custom--k--hl-a)));
 	--wp--custom--shadow--go-raised: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.2 * var(--wp--custom--k--sh-a))), 0 2px 4px -1px rgb(var(--wp--custom--k--sh) / calc(0.16 * var(--wp--custom--k--sh-a))), 2px 7px 16px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.5 * var(--wp--custom--k--hl-a)));
-	--wp--custom--shadow--color-raised-hover: inset 0 1px 0 rgb(255 255 255 / 0.34), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.22 * var(--wp--custom--k--sh-a))), 0 2px 5px -1px rgb(var(--wp--custom--k--sh) / calc(0.18 * var(--wp--custom--k--sh-a))), 2px 8px 18px -4px rgb(var(--wp--custom--k--sh) / calc(0.28 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.6 * var(--wp--custom--k--hl-a)));
 	--wp--custom--shadow--color-pressed: inset 0 2px 4px rgb(0 0 0 / 0.3), 0 1px 0 rgb(var(--wp--custom--k--hl) / calc(0.7 * var(--wp--custom--k--hl-a)));
 	--k-housing: var(--wp--preset--color--housing);
 	--k-housing-up: var(--wp--preset--color--housing-up);
@@ -224,7 +223,7 @@
 	--button-hover-background: var(--k-tint) border-box;
 	--button-hover-foreground: var(--primary-foreground);
 	--button-hover-line: 1px solid transparent;
-	--button-hover-shadow: var(--wp--custom--shadow--color-raised-hover);
+	--button-hover-shadow: var(--wp--custom--shadow--raised-hover);
 	--button-pressed-background: var(--primary);
 	--button-pressed-shadow: var(--wp--custom--shadow--color-pressed);
 	--button-press-scale: 0.985;
