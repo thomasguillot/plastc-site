@@ -39,11 +39,10 @@ The scripts read the theme from `sources/`, at the version in `ref` in `site.con
 | `npm run generate` | Facts and design, into `generated/` | seconds |
 | `npm run docs` | The pages of the documentation, and what the search reads | seconds |
 | `npm run parts` | The live parts at the top of the home page and the pictures of the patterns. Then run `npm run generate` again | 1 minute |
-| `npm run demos` | The demo as static pages, into `generated/demo/`. Needs Python 3 | 1 minute |
 | `npm run pictures` | Every picture. Takes the start of a name or two: `npm run pictures -- shop- logo-1` | 10 minutes |
 | `npm run social` | The social image, from the home page of the last draft | seconds |
 
-In full: `npm run sources`, `npm run generate`, `npm run parts`, `npm run generate`, `npm run docs`, `npm run demos`, `npm run pictures`, `npm run social`.
+In full: `npm run sources`, `npm run generate`, `npm run parts`, `npm run generate`, `npm run docs`, `npm run pictures`, `npm run social`.
 
 - WordPress runs in throwaway sites that the scripts start and delete. They share a port, so run one at a time. The scripts that take pictures need a browser once: `npx playwright-core install chromium`.
 - A script checks what it needs before it changes anything, and replaces its old output only when the new one is complete.
@@ -90,7 +89,7 @@ Spacefast is the host. `sf` is its command line tool: `npx spacefast`, signed in
    ```
 
 5. Run `npm run live`. It fails on a cookie, a request to another server, a script of the host, missing security headers, a page that does not open, or a site that search engines are told to skip.
-6. Signed out and on a phone, open the home page and a search, try a style, and open every demo with its menu. Press the download button.
+6. Signed out and on a phone, open the home page and a search, try a style, and press "Try it in WordPress" and "Try it with a shop": WordPress has to open with the demo content. Press the download button.
 
 For an update, name the Space in place of the team, slug, name and access: `sf publish . --prebuilt --space plastc-wp --spa false --message "What changed" --no-open --wait --yes`. Steps 3 and 4 are done then.
 
@@ -114,6 +113,7 @@ A change to a component, the layout or a check belongs in that package, because 
 - Every page reads without JavaScript.
 - No tracking, no cookies, no pop-ups. The footer says so.
 - Write in US English, in short, plain sentences. No hype, no em dashes, no invented numbers, no testimonials.
+- The demo is not on the site. "Try it in WordPress" opens it in WordPress Playground, from `blueprint.json` and `blueprint-shop.json` on the main branch of the theme, so it needs no work after a release. `demos` in `site.config.mjs` names them.
 - What the home page shows of the theme is `parts` in `site.config.mjs`: patterns, with a selector for the live parts. They live in a shadow root, so their styles and those of the page do not touch, and they take the values of the page.
 - A visitor can try the styles of the theme on the whole site, until the tab closes.
 - The site in every picture is called Plastc. Take every window 1280 by 900 pixels at density 2, a phone 390 by 844 at 2, and the header in the editor 1440 wide.

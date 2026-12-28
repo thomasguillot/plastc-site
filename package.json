@@ -20,7 +20,6 @@
 		"generate": "node scripts/generate.mjs",
 		"docs": "site docs",
 		"parts": "site parts",
-		"demos": "site demos",
 		"pictures": "node scripts/pictures.mjs",
 		"social": "site social"
 	},
