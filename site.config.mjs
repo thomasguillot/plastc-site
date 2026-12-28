@@ -18,6 +18,7 @@ export default defineSite( {
 		plastc: { repository: 'https://github.com/thomasguillot/plastc.git' },
 	},
 	demos: [ { blueprint: 'blueprint.json' } ],
+	demoContent: true,
 	// The static copy of the demo was under /demo/.
 	moved: { '/demo': '/', '/demo/*': '/' },
 	// What the home page shows of the theme: live parts, and patterns as pictures with the most useful first.
