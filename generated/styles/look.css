@@ -225,7 +225,15 @@
 	--button-hover-foreground: var(--primary-foreground);
 	--button-hover-line: 1px solid transparent;
 	--button-hover-shadow: var(--wp--custom--shadow--color-raised-hover);
+	--button-pressed-background: var(--primary);
 	--button-pressed-shadow: var(--wp--custom--shadow--color-pressed);
+	--button-press-scale: 0.985;
+	--button-press-move: 1px;
+	--button-motion: box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1), translate 160ms cubic-bezier(0.23, 1, 0.32, 1), scale 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+	--button-press-motion: box-shadow 80ms cubic-bezier(0.23, 1, 0.32, 1), translate 80ms cubic-bezier(0.23, 1, 0.32, 1), scale 80ms cubic-bezier(0.23, 1, 0.32, 1), background-color 80ms cubic-bezier(0.23, 1, 0.32, 1), color 80ms cubic-bezier(0.23, 1, 0.32, 1);
+	--button-quiet-hover-background: var(--k-cast) border-box;
+	--button-quiet-pressed-background: var(--background);
+	--button-quiet-pressed-shadow: var(--wp--preset--shadow--pressed);
 	--button-quiet-background: var(--k-cast) border-box;
 	--button-quiet-foreground: var(--foreground);
 	--button-quiet-line: 1px solid transparent;
