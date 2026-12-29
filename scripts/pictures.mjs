@@ -488,6 +488,7 @@ async function shop() {
 		}
 		await page.addStyleTag( { content: '.block-editor-block-popover{display:none!important}' } );
 		await canvas( page ).locator( '.wp-block-woocommerce-product-filter-price' ).first().evaluate( ( block ) => block.scrollIntoView( { block: 'center' } ) );
+		await page.mouse.move( 0, 0 );
 		await page.waitForTimeout( 3000 );
 		await page.screenshot( file );
 	} );
