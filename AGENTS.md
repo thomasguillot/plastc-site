@@ -31,7 +31,7 @@ A draft lands in `dist-draft/` and has a page with every component at `/draft/co
 
 ## Refresh it after a release of Plastc
 
-The scripts read the theme from `sources/`, at the version in `ref` in `site.config.mjs`. Without a `ref` that is its main branch, so set it to the tag of the first release. Raise it, then run these in this order:
+The scripts read the theme from `sources/`, at the version in `ref` in `site.config.mjs`. Set it to the tag of the new release, then run these in this order:
 
 | Command | What it does | Time |
 | --- | --- | --- |
