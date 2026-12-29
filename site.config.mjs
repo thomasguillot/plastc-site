@@ -7,7 +7,7 @@ export default defineSite( {
 	scheme: 'light',
 	social: 'Plastc: A site you want to press, beside a panel with a readout and raised buttons',
 	readers: 'For the people who fill the pages, and for those who build on the theme.',
-	alone: 'It works without WooCommerce, and has a shop when it is there.',
+	alone: 'It works without WooCommerce. The shop needs WooCommerce 11.4 or later.',
 	license: 'GPL',
 	free: true,
 	avoid: [ '—' ],
