@@ -127,6 +127,12 @@ The parts of the layouts are shared, so change them in one place:
 
 An article and a product show a lead under the title only if they have an excerpt. `plastc_hide_generated_lead()` looks for the class `plastc-lead` on the Excerpt block. The newest post becomes a large panel with CSS alone: every post in the log has the same markup.
 
+## The logo
+
+Without a width, the logo is 28 pixels high in the header, in the checkout header and on the coming soon page. The editor puts it in a box to resize it by, 120 pixels wide with a height to match. The rule for `components-resizable-box__container` lets that box follow the picture. The size of the box is an inline style, so the rule needs `!important`.
+
+WordPress counts a drag from those 120 pixels, not from the size on the screen. The handles of the box are therefore hidden until **Image width** has set a width. From then on the box has that size.
+
 ## The shop
 
 - Type, colors and borders of the shop blocks are in `SHOP` in `bin/build-theme-json.py`. Shadows, states, layout and the pages WooCommerce prints without blocks are in `assets/css/`: `woocommerce.css` loads on every page, `woocommerce-checkout.css` on the cart, checkout and order confirmation, and `woocommerce-account.css` on those, My account and order tracking.
@@ -140,7 +146,7 @@ An article and a product show a lead under the title only if they have an excerp
 
 ## Add a pattern
 
-Write a function in `bin/build-patterns.py` with the blocks of `bin/block_markup.py` and add it to `PATTERNS`. To write one by hand instead, start its name with `hidden-`, or add the name to the list in `bin/check-generated.sh`. After you remove or rename one, delete the old file; `npm run test:generated` names it.
+[Add a pattern to the theme](/developers/new-pattern/) has the steps.
 
 The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after you edit that file.
 
@@ -148,4 +154,4 @@ The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so
 
 While you work on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. Otherwise WordPress keeps the old ones in its cache.
 
-`demo/` holds a site to work on, described in [its README](https://github.com/thomasguillot/plastc/blob/main/demo/README.md). The checks are in [Development](https://github.com/thomasguillot/plastc/blob/main/README.md#development).
+`demo/` holds a site to work on, described in [its README](https://github.com/thomasguillot/plastc/blob/main/demo/README.md). [Install, build and check](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#install-build-and-check) lists the commands and tests, and the [README](https://github.com/thomasguillot/plastc/blob/main/README.md#releasing) says how releases work.

@@ -1,0 +1,56 @@
+---
+title: "Add a pattern to the theme"
+description: "Add a section that every site with the theme gets."
+path: "developers/new-pattern"
+source: "docs/developers/new-pattern.md"
+---
+
+This page is for developers who work on the theme itself. For one site, a [child theme](/developers/child-theme/) is the better place.
+
+## Write it
+
+Write a function in `bin/build-patterns.py` that returns `pattern()`, and add it to `PATTERNS`. Copy the pattern that is most like yours: `compare()` is a short one.
+
+- **Blocks.** Build them with the helpers in `bin/block_markup.py`, with `section()` around them. They make every text translatable. For text with HTML in it, pass `raw=True`. `paragraph()` then takes the text as it is, so put `translated()` or `translated_html()` around it yourself. `bullet_list()` does that for every item.
+- **Heading.** A section without a heading is fine. When it has one, it is level 2, and what is under it uses level 3. Only a pattern that opens a page has a level 1 heading.
+- **Title, description and keywords.** The title is in sentence case, such as **Key figures**. The description is one or two sentences on what the pattern holds. Keywords are words that somebody types in the inserter, with commas between them.
+- **Slug.** The first value of `pattern()`, in small letters with hyphens. It is saved in the posts of sites, so it never changes. No helper puts anything in front of it.
+- **Shop.** A pattern with blocks of WooCommerce has a slug that starts with `shop-` and a title that starts with **Shop:**. The theme leaves out the patterns with that start when WooCommerce is not active, and any other one would show broken blocks. Put its blocks in `SHOP`, as the others do. `shelf()` makes a row of products with a heading.
+- **Sample text.** Write about the made-up pottery studio of the other patterns, which fires the work of other people in its kilns. Take the names of people and kilns from there. Invent every new name, and search the web for it first. Shop patterns say nothing about the studio, because their products are those of the site.
+- **Buttons.** Use Signal for one button at most, the main action of the section.
+- **Since.** The script writes the line. Say in the pull request that the pattern is new, and a maintainer sets the version before the release.
+
+Then run `npm run build`.
+
+To write a pattern by hand instead, give it a name that starts with `hidden-`, or add its name to the list in `bin/check-generated.sh`. After you remove or rename one, delete the old file. `npm run test:generated` names it.
+
+## See it
+
+Start the local site of [Install, build and check](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#install-build-and-check), with the shop when your pattern needs it. Add the pattern to a new page, and look at it in the Default style. When it opens a page, choose the template **Page, no title** first. Then go to **Appearance**, **Editor**, **Styles**, choose **Browse styles**, pick **Dark** and save, and look again.
+
+WordPress caches the patterns of a theme by version. While you work on a site of your own, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`, or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
+
+## Check it
+
+Run these, the last two with the [test site](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#install-build-and-check) and after `git add patterns/my-pattern.php` and `npm run release:archive`, which stops at a new file that is not in Git:
+
+```sh
+npm run lint
+npm run test:generated
+npm run test:blocks
+npm run test:axe -- my-pattern
+```
+
+`my-pattern` is the name of its file in `patterns/` without `.php`, such as `stats` or `shop-reviews`. When you changed a stylesheet, run `npm run test:layout` too.
+
+A pattern that opens a page, such as a hero or a full page, also goes in two lists:
+
+- `data_patterns_for_a_front_page()` in `tests/php/templates-test.php`. `npm run test:php` then checks that it has one level 1 heading.
+- `OPENERS` in `tests/axe.mjs`. Without it, `npm run test:axe` does not report a missing level 1 heading.
+
+## Document it
+
+- Add a section to [Page sections](/patterns/page-sections/) or [Shop sections](/patterns/shop-sections/): a heading with the title of the pattern, a line on what it holds and the [comment for its picture](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#pictures-of-plastc). Then [take the picture](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#take-a-picture).
+- A pattern that opens a page also goes in [Build a page](/guides/build-a-page/#give-the-page-one-main-heading), and in the lines of `readme.txt` and `accessibility.txt` that name the patterns with the main heading.
+- Some texts count or name the patterns: [Shop sections](/patterns/shop-sections/), [How the theme is built](/developers/structure/) and the part on WooCommerce in `readme.txt` count the shop ones, and the description in `style.css` names some.
+- Say in the pull request what you tested, and write it in `accessibility.txt`.
