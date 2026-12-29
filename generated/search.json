@@ -639,7 +639,7 @@
 				},
 				{
 					"heading": "the-search",
-					"content": "Results show from the second letter on: up to four products, pages and posts each, and the price of a product. The last row leads to the search page with every result. **Ctrl+K** opens the panel too, or **⌘K** on a Mac, and **Esc** closes it."
+					"content": "Results show from the second letter on: up to four products, pages and posts each, and the price of a product. The last row leads to the search page with every result. When nothing is found, the panel says so instead. **Ctrl+K** opens the panel too, or **⌘K** on a Mac, and **Esc** closes it."
 				},
 				{
 					"heading": "the-search",
@@ -1539,7 +1539,7 @@
 				},
 				{
 					"heading": "labels-and-headings",
-					"content": "| Block     | Style                                                 | What it is                                       |\n| --------- | ----------------------------------------------------- | ------------------------------------------------ |\n| Paragraph | Badge, OK lamp, warn lamp, danger lamp or signal lamp | The label with a green, amber, red or orange dot |",
+					"content": "| Block     | Style                                              | What it is                                       |\n| --------- | -------------------------------------------------- | ------------------------------------------------ |\n| Paragraph | Badge, green dot, amber dot, red dot or orange dot | The label with a green, amber, red or orange dot |",
 					"table": "table-1"
 				},
 				{
@@ -2047,11 +2047,11 @@
 					"table": "table-0"
 				},
 				{
-					"content": "| On the page         | Where you set it, in the product   |\n| ------------------- | ---------------------------------- |\n| Goes well with this | Upsells, under **Linked Products** |",
+					"content": "| On the page       | Where you set it, in the product   |\n| ----------------- | ---------------------------------- |\n| You may also like | Upsells, under **Linked Products** |",
 					"table": "table-0"
 				},
 				{
-					"content": "| On the page       | Where you set it, in the product                                   |\n| ----------------- | ------------------------------------------------------------------ |\n| You may also like | Related products, chosen by category and tag. Upsells are left out |",
+					"content": "| On the page      | Where you set it, in the product                                 |\n| ---------------- | ---------------------------------------------------------------- |\n| Related products | Other products, chosen by category and tag. Upsells are left out |",
 					"table": "table-0"
 				},
 				{
@@ -2517,7 +2517,12 @@
 				},
 				{
 					"heading": "3-motion",
-					"content": "| Name    | Value   | What it is for                                  |\n| ------- | ------- | ----------------------------------------------- |\n| `press` | `160ms` | Buttons that go down when somebody presses them |",
+					"content": "| Name    | Value   | What it is for                                                      |\n| ------- | ------- | ------------------------------------------------------------------- |\n| `press` | `160ms` | Buttons that come back up after a press, and tick marks that appear |",
+					"table": "table-0"
+				},
+				{
+					"heading": "3-motion",
+					"content": "| Name        | Value  | What it is for                                  |\n| ----------- | ------ | ----------------------------------------------- |\n| `pressDown` | `80ms` | Buttons that go down when somebody presses them |",
 					"table": "table-0"
 				},
 				{
@@ -2557,7 +2562,7 @@
 				},
 				{
 					"heading": "3-motion",
-					"content": "In CSS, write `var(--wp--custom--motion--press)`, or `var(--wp--custom--motion--ease-out)` for `easeOut`. For visitors who ask for less motion, Plastc sets the first five to `0ms`, so CSS of yours that uses them stops as well."
+					"content": "In CSS, write `var(--wp--custom--motion--press)`, or `var(--wp--custom--motion--ease-out)` for `easeOut`. For visitors who ask for less motion, Plastc sets the first six to `0ms`, so CSS of yours that uses them stops as well."
 				},
 				{
 					"heading": "4-a-style-of-your-own",

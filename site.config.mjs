@@ -15,7 +15,7 @@ export default defineSite( {
 	note: 'The companies and products on these pages are made up.',
 	menu: { text: 'Styles', href: '/styles/light-and-dark/' },
 	sources: {
-		plastc: { repository: 'https://github.com/thomasguillot/plastc.git' },
+		plastc: { repository: 'https://github.com/thomasguillot/plastc.git', ref: '1.0.0' },
 	},
 	demos: [ { blueprint: 'blueprint.json' } ],
 	// The static copy of the demo was under /demo/.

@@ -8,7 +8,7 @@
 		{
 			"slug": "call-panel",
 			"title": "Call to action panel",
-			"description": "A panel with a heading and a line on the left, and the two buttons on the right.",
+			"description": "A panel with a heading and a line of text on the left, and two buttons on the right.",
 			"categories": [
 				"plastc"
 			],
@@ -107,7 +107,7 @@
 		{
 			"slug": "questions",
 			"title": "Questions",
-			"description": "A heading and a lead on the left, questions that open in place on the right.",
+			"description": "A heading and a short text on the left, questions that open in place on the right.",
 			"categories": [
 				"plastc"
 			],

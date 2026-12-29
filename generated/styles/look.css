@@ -78,6 +78,7 @@
 	--wp--custom--k--hl-a: 1;
 	--wp--custom--color-scheme: light;
 	--wp--custom--motion--press: 160ms;
+	--wp--custom--motion--press-down: 80ms;
 	--wp--custom--motion--hover: 125ms;
 	--wp--custom--motion--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--wp--custom--shadow--raised-hover: inset 0 1px 0 rgb(var(--wp--custom--k--hl) / calc(1 * var(--wp--custom--k--hl-a))), inset 0 -1px 0 rgb(var(--wp--custom--k--sh) / calc(0.07 * var(--wp--custom--k--sh-a))), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.18 * var(--wp--custom--k--sh-a))), 0 2px 5px -1px rgb(var(--wp--custom--k--sh) / calc(0.14 * var(--wp--custom--k--sh-a))), 2px 8px 18px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.7 * var(--wp--custom--k--hl-a)));

@@ -75,7 +75,8 @@ Everything that moves takes its time and its curve from `settings.custom.motion`
 
 | Name | Value | What it is for |
 | --- | --- | --- |
-| `press` | `160ms` | Buttons that go down when somebody presses them |
+| `press` | `160ms` | Buttons that come back up after a press, and tick marks that appear |
+| `pressDown` | `80ms` | Buttons that go down when somebody presses them |
 | `hover` | `125ms` | Colors that change under a mouse |
 | `small` | `200ms` | Submenus, filter panels, the arrows of details and notices of the shop that appear |
 | `large` | `300ms` | The menu on small screens, the cart, and the way back to the top |
@@ -84,7 +85,7 @@ Everything that moves takes its time and its curve from `settings.custom.motion`
 | `easeOut` | `cubic-bezier(0.23, 1, 0.32, 1)` | The curve of nearly everything |
 | `easeDrawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | The curve of the menu panel and the cart |
 
-In CSS, write `var(--wp--custom--motion--press)`, or `var(--wp--custom--motion--ease-out)` for `easeOut`. For visitors who ask for less motion, Plastc sets the first five to `0ms`, so CSS of yours that uses them stops as well.
+In CSS, write `var(--wp--custom--motion--press)`, or `var(--wp--custom--motion--ease-out)` for `easeOut`. For visitors who ask for less motion, Plastc sets the first six to `0ms`, so CSS of yours that uses them stops as well.
 
 ## 4. A style of your own
 
