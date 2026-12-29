@@ -8,7 +8,7 @@
 		{
 			"slug": "call-panel",
 			"title": "Call to action panel",
-			"description": "A panel with a heading and a line of text on the left, and two buttons on the right.",
+			"description": "A panel with a heading and a line of text on the left, and two buttons on the right. The offer is made up: replace it with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -17,7 +17,7 @@
 		{
 			"slug": "compare",
 			"title": "Compare table",
-			"description": "A large heading over a table that sets the choices side by side.",
+			"description": "A large heading over a table that sets the choices side by side. What is in the table is made up: replace it with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -26,7 +26,7 @@
 		{
 			"slug": "feature-rows",
 			"title": "Feature rows",
-			"description": "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right.",
+			"description": "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right. The claims are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -53,7 +53,7 @@
 		{
 			"slug": "hero-readout",
 			"title": "Hero with a readout panel",
-			"description": "A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table.",
+			"description": "A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table. The news and the readings are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -62,7 +62,7 @@
 		{
 			"slug": "logo-strip",
 			"title": "Client names",
-			"description": "A row of client names between two fine lines, under a small label.",
+			"description": "A row of client names between two fine lines, under a small label. The names are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -80,7 +80,7 @@
 		{
 			"slug": "notice",
 			"title": "Notices",
-			"description": "Two alerts: good news, and something that went wrong.",
+			"description": "Two alerts: good news, and something that went wrong. The news is made up: replace it with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -98,7 +98,7 @@
 		{
 			"slug": "plans",
 			"title": "Plans",
-			"description": "Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button.",
+			"description": "Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button. The prices and terms are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -107,7 +107,7 @@
 		{
 			"slug": "questions",
 			"title": "Questions",
-			"description": "A heading and a short text on the left, questions that open in place on the right.",
+			"description": "A heading and a short text on the left, questions that open in place on the right. The answers are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -116,7 +116,7 @@
 		{
 			"slug": "quotes",
 			"title": "Quotes",
-			"description": "Three short quotes in a row, divided by fine lines.",
+			"description": "Three short quotes in a row, divided by fine lines. The quotes and the people are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],
@@ -125,7 +125,7 @@
 		{
 			"slug": "shop-best-sellers",
 			"title": "Shop: best sellers",
-			"description": "The four products that sell most, under a heading and a link to the shop.",
+			"description": "The four products that sell most, under a heading and a link to the shop. Shows once something is sold.",
 			"categories": [
 				"plastc"
 			],
@@ -152,7 +152,7 @@
 		{
 			"slug": "shop-hero",
 			"title": "Shop: product hero",
-			"description": "The best-selling product as one wide panel: the name beside its picture, then a bar with the price, the stock and the button.",
+			"description": "One product as a wide panel, the one that sells most: the name beside its picture, then a bar with the price, the stock and the button.",
 			"categories": [
 				"plastc"
 			],
@@ -161,7 +161,7 @@
 		{
 			"slug": "shop-home",
 			"title": "Shop: store home page",
-			"description": "A whole home page for a store: the hero, a sale band, new arrivals, the categories, and shipping and returns.",
+			"description": "A whole home page for a store: the hero, a band while something is on sale, new arrivals, the categories, and shipping and returns. The text in brackets is a placeholder: put your own terms there before you publish.",
 			"categories": [
 				"plastc"
 			],
@@ -188,7 +188,7 @@
 		{
 			"slug": "shop-sale-band",
 			"title": "Shop: sale band",
-			"description": "A band between two fine lines: a sale label, one line about the sale and a button to the shop.",
+			"description": "A band between two fine lines: a sale label, one line about the sale and a button to the shop. Shows only while something is on sale.",
 			"categories": [
 				"plastc"
 			],
@@ -197,7 +197,7 @@
 		{
 			"slug": "shop-shipping",
 			"title": "Shop: shipping and returns",
-			"description": "Three short columns divided by fine lines: shipping, returns and repairs.",
+			"description": "Three short columns divided by fine lines: shipping, returns and repairs. The text in brackets is a placeholder: put your own terms there before you publish.",
 			"categories": [
 				"plastc"
 			],
@@ -206,7 +206,7 @@
 		{
 			"slug": "stats",
 			"title": "Key figures",
-			"description": "A panel of key figures in LCD readouts, with the table they summarize.",
+			"description": "A panel of key figures in LCD readouts, with the table they summarize. The figures are made up: replace them with your own.",
 			"categories": [
 				"plastc"
 			],

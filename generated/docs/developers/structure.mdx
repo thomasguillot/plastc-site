@@ -32,7 +32,7 @@ Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `asset
 - **The blocks on a page:** the pattern behind its template. A template is one line that points to a `hidden-*` pattern.
 - **Something `theme.json` cannot express:** `style.css`. The gradients, hover and press of buttons are there.
 - **Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`, and in `assets/css/search.css` for the Search block. The button styles are `theme.json` partials.
-- **The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `functions.php` drops the shop patterns and hides the shop templates, so a page named Cart stays an ordinary page.
+- **The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `inc/no-woocommerce.php` drops the shop patterns, hides the shop templates, so a page named Cart stays an ordinary page, and leaves the shop out of saved pages.
 
 ## Where the look comes from
 
@@ -59,7 +59,6 @@ The search icon is the core Search block with the **Icon** block style, `is-styl
 | --- | --- |
 | `inc/search.php` | Turns the block into a button, and prints the dialogs in the footer of the page |
 | `assets/js/search.js` | A script module: opens the dialog, asks for results, handles the keys |
-| `assets/js/search-editor.js` | Lets the field of an earlier header, which is hidden on phones, show as a button |
 | `assets/css/search.css` | The button, the dialog, and the icon in the editor |
 
 The script and the stylesheet load only on pages with such a block. The button submits an empty search to the search page. The script takes over when it has loaded, so the icon works without it.
@@ -97,7 +96,7 @@ add_filter(
 
 Blocks with the same label, placeholder and query share a dialog. A block with a post type in its query searches only that type.
 
-In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The rules for `plastc-header-tools` are for headers saved before the search was a button. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button.
+In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button.
 
 The look follows the command menu of the library: a floating panel with a field and a list of results set into it.
 
@@ -142,6 +141,13 @@ WordPress counts a drag from those 120 pixels, not from the size on the screen. 
 - In `patterns/hidden-shop-product.php` the gallery thumbnails come before the large picture, and the stylesheet places them after it. Keep that order: WooCommerce 11.4 moves the focus from the thumbnails to the picture on Tab, and in the other order the keyboard cannot leave the gallery.
 - WooCommerce scrolls the gallery by the width of the whole picture area, so show one picture at a time there.
 - The accordion after the specifications is empty on purpose. WooCommerce adds the tabs of other plugins to it, and the stylesheet hides it when there are none.
+- PHP reads classes of the shop patterns. `inc/woocommerce.php` leaves out `plastc-shop-sale` while nothing is on sale, and `plastc-shop-best-sellers` until something is sold. A section in which the site owner put another block always shows.
+- Without WooCommerce, WordPress prints what is inside a list of products once, with the title of the page as the name. So `inc/no-woocommerce.php` takes the products out of saved pages. The rule: when in doubt, a block stays. A text of the theme that is left is a small mistake, and words of a person that are gone are a large one.
+  - In a list of products or a product, only the blocks that show the product go, a text bound to data of the post, the message for no results, and the boxes that are empty then. A box with a background picture, a label or a title is not empty, and one with only a color or a gradient is. A box of a plugin always stays, because the theme does not know what is in its attributes. When one of several columns is left, its blocks take the place of the columns. With a look of their own the boxes stay, and the column gets the whole width. It looks into the blocks of WooCommerce and into patterns too.
+  - Texts are compared with those of the theme in two places only: in a `plastc-shop-section`, and in the product card `plastc-device` for **In the shop** and **Price**. When nothing of somebody else is in such a part, its texts go. When something is, its headings and paragraphs stay, and only the buttons **All products** and **Go to the shop** go, whatever they lead to. A block with bindings is never judged by its saved text.
+  - A page that shows its title nowhere else keeps it as the one main heading, in the place of the product.
+  - The texts are in `plastc_shop_words()`, because the patterns call WooCommerce. When you change a text in a shop pattern, add the new one there and keep the old one: pages have it saved.
+- WooCommerce opens the filters on small screens and swaps the label of the cart button with times of its own. The stylesheets replace them with those of the theme. The label waits for the end of its animation and misses it when that takes no time. So with less motion it keeps the time of WooCommerce, and changes in one step.
 - Related products leave out the upsells, which have their own list. See `plastc_related_products_without_upsells()`.
 
 ## Add a pattern

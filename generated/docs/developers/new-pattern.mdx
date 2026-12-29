@@ -7,6 +7,10 @@ source: "docs/developers/new-pattern.md"
 
 This page is for developers who work on the theme itself. For one site, a [child theme](/developers/child-theme/) is the better place.
 
+## Look first
+
+Compare your idea with [Page sections](/patterns/page-sections/) and [Shop sections](/patterns/shop-sections/). When a pattern is close, make that one better, or show in its description what else it can hold. A new one is for a layout that no other pattern has.
+
 ## Write it
 
 Write a function in `bin/build-patterns.py` that returns `pattern()`, and add it to `PATTERNS`. Copy the pattern that is most like yours: `compare()` is a short one.
@@ -14,11 +18,13 @@ Write a function in `bin/build-patterns.py` that returns `pattern()`, and add it
 - **Blocks.** Build them with the helpers in `bin/block_markup.py`, with `section()` around them. They make every text translatable. For text with HTML in it, pass `raw=True`. `paragraph()` then takes the text as it is, so put `translated()` or `translated_html()` around it yourself. `bullet_list()` does that for every item.
 - **Heading.** A section without a heading is fine. When it has one, it is level 2, and what is under it uses level 3. Only a pattern that opens a page has a level 1 heading.
 - **Title, description and keywords.** The title is in sentence case, such as **Key figures**. The description is one or two sentences on what the pattern holds. Keywords are words that somebody types in the inserter, with commas between them.
+- **Category.** There is one, **Plastc**, and `pattern()` writes it. Give a pattern no other. Its title and keywords say what it is for.
 - **Slug.** The first value of `pattern()`, in small letters with hyphens. It is saved in the posts of sites, so it never changes. No helper puts anything in front of it.
-- **Shop.** A pattern with blocks of WooCommerce has a slug that starts with `shop-` and a title that starts with **Shop:**. The theme leaves out the patterns with that start when WooCommerce is not active, and any other one would show broken blocks. Put its blocks in `SHOP`, as the others do. `shelf()` makes a row of products with a heading.
-- **Sample text.** Write about the made-up pottery studio of the other patterns, which fires the work of other people in its kilns. Take the names of people and kilns from there. Invent every new name, and search the web for it first. Shop patterns say nothing about the studio, because their products are those of the site.
+- **Shop.** A pattern with blocks of WooCommerce has a slug that starts with `shop-` and a title that starts with **Shop:**. The theme leaves out the patterns with that start when WooCommerce is not active, and any other one would show broken blocks. Put its blocks in `SHOP`, as the others do. Use `shop_section()` around them, and add every new text to `plastc_shop_words()` in `inc/no-woocommerce.php`. `shelf()` makes a row of products with a heading.
+- **Sample text.** Write about the made-up pottery studio of the other patterns, which fires the work of other people in its kilns. Take the names of people and kilns from there. Invent every new name, and search the web for it first. Say in the description what is made up and has to be replaced. Shop patterns say nothing about the studio, because their products are those of the site.
+- **Brackets.** They are for words that would bind a site when somebody publishes them by accident: the terms of a shop, which are shipping, returns, refunds and repairs, how to cancel, and ways to reach somebody, such as an address or opening hours. The terms of the made-up studio, such as in **Questions** and **Notices**, stay as sample text. The description of the pattern says that they are made up. Keep them as short as you can, such as `You have [number] days to change your mind`. Never use them in a headline or a button. Write headlines, names, quotes, figures and prices as good sample text, so that the pattern looks finished in the inserter. When you change a pattern, compare a picture from before with one from after.
 - **Buttons.** Use Signal for one button at most, the main action of the section.
-- **Since.** The script writes the line. Say in the pull request that the pattern is new, and a maintainer sets the version before the release.
+- **Since.** Leave it out, and say in the pull request that the pattern is new. Before the release a maintainer passes `since` to `pattern()`, with the version that will have it. That is the next minor version, such as 1.1.0 after 1.0.3, because a new pattern is a `feat:`.
 
 Then run `npm run build`.
 
@@ -28,11 +34,13 @@ To write a pattern by hand instead, give it a name that starts with `hidden-`, o
 
 Start the local site of [Install, build and check](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#install-build-and-check), with the shop when your pattern needs it. Add the pattern to a new page, and look at it in the Default style. When it opens a page, choose the template **Page, no title** first. Then go to **Appearance**, **Editor**, **Styles**, choose **Browse styles**, pick **Dark** and save, and look again.
 
+Then look at it from right to left: go to **Settings**, **General**, set **Site Language** to a language such as Arabic, `العربية`, and save. The text of the theme stays in English, and the page is mirrored. Text starts on the right, columns run the other way, and arrows that point along the line turn around. Shadows keep their direction.
+
 WordPress caches the patterns of a theme by version. While you work on a site of your own, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`, or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`.
 
 ## Check it
 
-Run these, the last two with the [test site](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#install-build-and-check) and after `git add patterns/my-pattern.php` and `npm run release:archive`, which stops at a new file that is not in Git:
+In a new shell, run `. .venv/bin/activate` first, or the linter for Python is missing. Then run these, the last two with the [test site](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#install-build-and-check) and after `git add patterns/my-pattern.php` and `npm run release:archive`, which stops at a new file that is not in Git:
 
 ```sh
 npm run lint
@@ -50,7 +58,7 @@ A pattern that opens a page, such as a hero or a full page, also goes in two lis
 
 ## Document it
 
-- Add a section to [Page sections](/patterns/page-sections/) or [Shop sections](/patterns/shop-sections/): a heading with the title of the pattern, a line on what it holds and the [comment for its picture](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#pictures-of-plastc). Then [take the picture](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#take-a-picture).
+- Add a section to [Shop sections](/patterns/shop-sections/) when the slug starts with `shop-`, and to [Page sections](/patterns/page-sections/) otherwise, in the order of `PATTERNS`: a heading with the title of the pattern, a line on what it holds and the [comment for its picture](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#pictures-of-plastc). Then [take the picture](https://github.com/thomasguillot/plastc/blob/main/AGENTS.md#take-a-picture).
 - A pattern that opens a page also goes in [Build a page](/guides/build-a-page/#give-the-page-one-main-heading), and in the lines of `readme.txt` and `accessibility.txt` that name the patterns with the main heading.
 - Some texts count or name the patterns: [Shop sections](/patterns/shop-sections/), [How the theme is built](/developers/structure/) and the part on WooCommerce in `readme.txt` count the shop ones, and the description in `style.css` names some.
-- Say in the pull request what you tested, and write it in `accessibility.txt`.
+- Say in the pull request what you tested, and write it in `accessibility.txt`. Under **Testing Tools and Methodology**, add a paragraph after the last one: what you tested, the versions of WordPress, WooCommerce and axe-core, the browser, the styles and the widths. Below it goes a list of what you did and what failed, and whose markup that is. Leave the older paragraphs as they are. What you could not test goes under **Known Limitations**.

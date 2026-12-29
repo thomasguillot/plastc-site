@@ -701,22 +701,6 @@
 					"content": "The field shows at every width. Where it does not fit beside a long menu, it moves below it. What a visitor types opens the search page, without results on the way."
 				},
 				{
-					"heading": "if-your-header-has-no-button",
-					"content": "A header that you saved with an earlier version keeps its search field."
-				},
-				{
-					"heading": "if-your-header-has-no-button",
-					"content": "Open **Header** and click the search field."
-				},
-				{
-					"heading": "if-your-header-has-no-button",
-					"content": "In the sidebar, open **Styles**, the half-filled circle, and choose **Icon**."
-				},
-				{
-					"heading": "if-your-header-has-no-button",
-					"content": "Choose **Save**."
-				},
-				{
 					"heading": "get-the-themes-header-back",
 					"content": "In **All template parts**, open the **Actions** menu of **Header**."
 				},
@@ -753,10 +737,6 @@
 				{
 					"id": "show-a-field-instead",
 					"content": "Show a field instead"
-				},
-				{
-					"id": "if-your-header-has-no-button",
-					"content": "If your header has no button"
 				},
 				{
 					"id": "get-the-themes-header-back",
@@ -1029,10 +1009,6 @@
 					"content": "A color for all buttons leaves Signal, Go, Quiet and Danger as they are. See Buttons."
 				},
 				{
-					"heading": "my-header-has-a-search-field-not-a-button",
-					"content": "You saved the header with an earlier version. Get the button."
-				},
-				{
 					"heading": "the-search-shows-no-results-while-i-type",
 					"content": "The search panel asks your site through the WordPress REST API. Some security plugins close it to visitors. Allow `wp/v2/search` in the plugin, and with WooCommerce `wc/store/v1/products`. Pressing Enter works either way."
 				},
@@ -1093,10 +1069,6 @@
 				{
 					"id": "i-changed-the-button-color-and-some-buttons-stayed",
 					"content": "I changed the button color and some buttons stayed"
-				},
-				{
-					"id": "my-header-has-a-search-field-not-a-button",
-					"content": "My header has a search field, not a button"
 				},
 				{
 					"id": "the-search-shows-no-results-while-i-type",
@@ -1665,7 +1637,7 @@
 					"content": "Keywords: hero plans feature rows key figures questions quotes"
 				},
 				{
-					"content": "This page is for editors. Find them in the block inserter under **Patterns**, **Plastc**, and see Build a page for how to use them. Their sample text is about a made-up pottery studio."
+					"content": "This page is for editors. Find them in the block inserter under **Patterns**, **Plastc**, and see Build a page for how to use them. Their sample text is about a made-up pottery studio: replace its claims, prices, quotes, names and figures before you publish."
 				},
 				{
 					"heading": "hero-with-a-readout-panel",
@@ -1778,15 +1750,15 @@
 					"content": "Keywords: product hero sale reviews categories"
 				},
 				{
-					"content": "This page is for shop owners. They show up under **Patterns**, **Plastc** when WooCommerce is active, and fill themselves from your products. Read their sample words before you publish, above all about shipping, returns and repairs."
+					"content": "This page is for shop owners. They show up under **Patterns**, **Plastc** when WooCommerce is active, and fill themselves from your products. Text in brackets is a placeholder: put your own terms there before you publish."
 				},
 				{
 					"heading": "shop-store-home-page",
-					"content": "A whole home page: the product hero, the sale band, new arrivals, the categories, and shipping and returns."
+					"content": "A whole home page: the product hero, the sale band, new arrivals, the categories, and shipping and returns. Put the shop on the front shows it."
 				},
 				{
 					"heading": "shop-product-hero",
-					"content": "Your best-selling product as one wide panel. It holds the main heading."
+					"content": "One product as a wide panel: the one that sells most. It holds the main heading."
 				},
 				{
 					"heading": "shop-new-arrivals",
@@ -1794,7 +1766,7 @@
 				},
 				{
 					"heading": "shop-best-sellers",
-					"content": "The four products that sell most."
+					"content": "The four products that sell most. It shows once something is sold."
 				},
 				{
 					"heading": "shop-featured-products",
@@ -1806,7 +1778,7 @@
 				},
 				{
 					"heading": "shop-sale-band",
-					"content": "One line about a sale and a button to the shop."
+					"content": "One line about a sale and a button to the shop. Visitors see it only while something is on sale, also when you change its words. The editor always shows it."
 				},
 				{
 					"heading": "shop-reviews",
@@ -1814,7 +1786,7 @@
 				},
 				{
 					"heading": "shop-shipping-and-returns",
-					"content": "Three short columns: shipping, returns and repairs. Put your own terms in them."
+					"content": "Three short columns: shipping, returns and repairs. They hold placeholders in brackets, such as `[number]` for the days to return something. Put your own terms in their place."
 				}
 			],
 			"headings": [
@@ -1939,11 +1911,11 @@
 				},
 				{
 					"heading": "put-the-shop-on-the-front",
-					"content": "If you switch WooCommerce off, the shop patterns, templates and buttons go with it."
+					"content": "If you switch WooCommerce off, the shop patterns, templates and buttons go with it. On your pages the products do not show then, and neither does the message for a list without products. What you put there yourself stays. A shop section or a product hero that has only the texts of the theme goes whole. When something of your own is in it, its headings and texts stay with it, and only the buttons **All products** and **Go to the shop** go. Switch WooCommerce on again, and everything is back."
 				},
 				{
 					"heading": "put-the-shop-on-the-front",
-					"content": "Plastc is built and tested with WooCommerce 11.4.1."
+					"content": "Plastc needs WooCommerce 11.4 or later. It is tested with 11.4.1."
 				}
 			],
 			"headings": [
@@ -2177,7 +2149,7 @@
 				},
 				{
 					"heading": "where-to-look",
-					"content": "**The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `functions.php` drops the shop patterns and hides the shop templates, so a page named Cart stays an ordinary page."
+					"content": "**The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `inc/no-woocommerce.php` drops the shop patterns, hides the shop templates, so a page named Cart stays an ordinary page, and leaves the shop out of saved pages."
 				},
 				{
 					"heading": "where-the-look-comes-from",
@@ -2227,11 +2199,6 @@
 				},
 				{
 					"heading": "the-search",
-					"content": "| File                         | What it holds                                                                    |\n| ---------------------------- | -------------------------------------------------------------------------------- |\n| `assets/js/search-editor.js` | Lets the field of an earlier header, which is hidden on phones, show as a button |",
-					"table": "table-1"
-				},
-				{
-					"heading": "the-search",
 					"content": "| File                    | What it holds                                      |\n| ----------------------- | -------------------------------------------------- |\n| `assets/css/search.css` | The button, the dialog, and the icon in the editor |",
 					"table": "table-1"
 				},
@@ -2265,7 +2232,7 @@
 				},
 				{
 					"heading": "the-search",
-					"content": "In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The rules for `plastc-header-tools` are for headers saved before the search was a button. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button."
+					"content": "In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button."
 				},
 				{
 					"heading": "the-search",
@@ -2361,6 +2328,34 @@
 				{
 					"heading": "the-shop",
 					"content": "The accordion after the specifications is empty on purpose. WooCommerce adds the tabs of other plugins to it, and the stylesheet hides it when there are none."
+				},
+				{
+					"heading": "the-shop",
+					"content": "PHP reads classes of the shop patterns. `inc/woocommerce.php` leaves out `plastc-shop-sale` while nothing is on sale, and `plastc-shop-best-sellers` until something is sold. A section in which the site owner put another block always shows."
+				},
+				{
+					"heading": "the-shop",
+					"content": "Without WooCommerce, WordPress prints what is inside a list of products once, with the title of the page as the name. So `inc/no-woocommerce.php` takes the products out of saved pages. The rule: when in doubt, a block stays. A text of the theme that is left is a small mistake, and words of a person that are gone are a large one."
+				},
+				{
+					"heading": "the-shop",
+					"content": "In a list of products or a product, only the blocks that show the product go, a text bound to data of the post, the message for no results, and the boxes that are empty then. A box with a background picture, a label or a title is not empty, and one with only a color or a gradient is. A box of a plugin always stays, because the theme does not know what is in its attributes. When one of several columns is left, its blocks take the place of the columns. With a look of their own the boxes stay, and the column gets the whole width. It looks into the blocks of WooCommerce and into patterns too."
+				},
+				{
+					"heading": "the-shop",
+					"content": "Texts are compared with those of the theme in two places only: in a `plastc-shop-section`, and in the product card `plastc-device` for **In the shop** and **Price**. When nothing of somebody else is in such a part, its texts go. When something is, its headings and paragraphs stay, and only the buttons **All products** and **Go to the shop** go, whatever they lead to. A block with bindings is never judged by its saved text."
+				},
+				{
+					"heading": "the-shop",
+					"content": "A page that shows its title nowhere else keeps it as the one main heading, in the place of the product."
+				},
+				{
+					"heading": "the-shop",
+					"content": "The texts are in `plastc_shop_words()`, because the patterns call WooCommerce. When you change a text in a shop pattern, add the new one there and keep the old one: pages have it saved."
+				},
+				{
+					"heading": "the-shop",
+					"content": "WooCommerce opens the filters on small screens and swaps the label of the cart button with times of its own. The stylesheets replace them with those of the theme. The label waits for the end of its animation and misses it when that takes no time. So with less motion it keeps the time of WooCommerce, and changes in one step."
 				},
 				{
 					"heading": "the-shop",
@@ -2621,7 +2616,7 @@
 				},
 				{
 					"heading": "6-php",
-					"content": "Each function in Plastc's `functions.php`, `inc/search.php` and `inc/woocommerce.php` is only defined if it does not exist yet, and a child theme loads first. So you can write your own version under the same name. Functions can change between versions, so test after an update."
+					"content": "Each function in Plastc's `functions.php` and in the files of `inc/` is only defined if it does not exist yet, and a child theme loads first. So you can write your own version under the same name. Functions can change between versions, so test after an update."
 				}
 			],
 			"headings": [
@@ -2665,6 +2660,10 @@
 					"content": "This page is for developers who work on the theme itself. For one site, a child theme is the better place."
 				},
 				{
+					"heading": "look-first",
+					"content": "Compare your idea with Page sections and Shop sections. When a pattern is close, make that one better, or show in its description what else it can hold. A new one is for a layout that no other pattern has."
+				},
+				{
 					"heading": "write-it",
 					"content": "Write a function in `bin/build-patterns.py` that returns `pattern()`, and add it to `PATTERNS`. Copy the pattern that is most like yours: `compare()` is a short one."
 				},
@@ -2682,15 +2681,23 @@
 				},
 				{
 					"heading": "write-it",
+					"content": "**Category.** There is one, **Plastc**, and `pattern()` writes it. Give a pattern no other. Its title and keywords say what it is for."
+				},
+				{
+					"heading": "write-it",
 					"content": "**Slug.** The first value of `pattern()`, in small letters with hyphens. It is saved in the posts of sites, so it never changes. No helper puts anything in front of it."
 				},
 				{
 					"heading": "write-it",
-					"content": "**Shop.** A pattern with blocks of WooCommerce has a slug that starts with `shop-` and a title that starts with **Shop:**. The theme leaves out the patterns with that start when WooCommerce is not active, and any other one would show broken blocks. Put its blocks in `SHOP`, as the others do. `shelf()` makes a row of products with a heading."
+					"content": "**Shop.** A pattern with blocks of WooCommerce has a slug that starts with `shop-` and a title that starts with **Shop:**. The theme leaves out the patterns with that start when WooCommerce is not active, and any other one would show broken blocks. Put its blocks in `SHOP`, as the others do. Use `shop_section()` around them, and add every new text to `plastc_shop_words()` in `inc/no-woocommerce.php`. `shelf()` makes a row of products with a heading."
 				},
 				{
 					"heading": "write-it",
-					"content": "**Sample text.** Write about the made-up pottery studio of the other patterns, which fires the work of other people in its kilns. Take the names of people and kilns from there. Invent every new name, and search the web for it first. Shop patterns say nothing about the studio, because their products are those of the site."
+					"content": "**Sample text.** Write about the made-up pottery studio of the other patterns, which fires the work of other people in its kilns. Take the names of people and kilns from there. Invent every new name, and search the web for it first. Say in the description what is made up and has to be replaced. Shop patterns say nothing about the studio, because their products are those of the site."
+				},
+				{
+					"heading": "write-it",
+					"content": "**Brackets.** They are for words that would bind a site when somebody publishes them by accident: the terms of a shop, which are shipping, returns, refunds and repairs, how to cancel, and ways to reach somebody, such as an address or opening hours. The terms of the made-up studio, such as in **Questions** and **Notices**, stay as sample text. The description of the pattern says that they are made up. Keep them as short as you can, such as `You have [number] days to change your mind`. Never use them in a headline or a button. Write headlines, names, quotes, figures and prices as good sample text, so that the pattern looks finished in the inserter. When you change a pattern, compare a picture from before with one from after."
 				},
 				{
 					"heading": "write-it",
@@ -2698,7 +2705,7 @@
 				},
 				{
 					"heading": "write-it",
-					"content": "**Since.** The script writes the line. Say in the pull request that the pattern is new, and a maintainer sets the version before the release."
+					"content": "**Since.** Leave it out, and say in the pull request that the pattern is new. Before the release a maintainer passes `since` to `pattern()`, with the version that will have it. That is the next minor version, such as 1.1.0 after 1.0.3, because a new pattern is a `feat:`."
 				},
 				{
 					"heading": "write-it",
@@ -2714,11 +2721,15 @@
 				},
 				{
 					"heading": "see-it",
+					"content": "Then look at it from right to left: go to **Settings**, **General**, set **Site Language** to a language such as Arabic, `العربية`, and save. The text of the theme stays in English, and the page is mirrored. Text starts on the right, columns run the other way, and arrows that point along the line turn around. Shadows keep their direction."
+				},
+				{
+					"heading": "see-it",
 					"content": "WordPress caches the patterns of a theme by version. While you work on a site of your own, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`, or run `wp eval 'wp_get_theme()->delete_pattern_cache();'`."
 				},
 				{
 					"heading": "check-it",
-					"content": "Run these, the last two with the test site and after `git add patterns/my-pattern.php` and `npm run release:archive`, which stops at a new file that is not in Git:"
+					"content": "In a new shell, run `. .venv/bin/activate` first, or the linter for Python is missing. Then run these, the last two with the test site and after `git add patterns/my-pattern.php` and `npm run release:archive`, which stops at a new file that is not in Git:"
 				},
 				{
 					"heading": "check-it",
@@ -2738,7 +2749,7 @@
 				},
 				{
 					"heading": "document-it",
-					"content": "Add a section to Page sections or Shop sections: a heading with the title of the pattern, a line on what it holds and the comment for its picture. Then take the picture."
+					"content": "Add a section to Shop sections when the slug starts with `shop-`, and to Page sections otherwise, in the order of `PATTERNS`: a heading with the title of the pattern, a line on what it holds and the comment for its picture. Then take the picture."
 				},
 				{
 					"heading": "document-it",
@@ -2750,10 +2761,14 @@
 				},
 				{
 					"heading": "document-it",
-					"content": "Say in the pull request what you tested, and write it in `accessibility.txt`."
+					"content": "Say in the pull request what you tested, and write it in `accessibility.txt`. Under **Testing Tools and Methodology**, add a paragraph after the last one: what you tested, the versions of WordPress, WooCommerce and axe-core, the browser, the styles and the widths. Below it goes a list of what you did and what failed, and whose markup that is. Leave the older paragraphs as they are. What you could not test goes under **Known Limitations**."
 				}
 			],
 			"headings": [
+				{
+					"id": "look-first",
+					"content": "Look first"
+				},
 				{
 					"id": "write-it",
 					"content": "Write it"
