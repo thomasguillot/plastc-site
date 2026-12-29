@@ -94,6 +94,7 @@ export default defineSite( {
 				{ text: 'How the theme is built', href: '/developers/structure/', doc: 'developers/structure.md', keywords: 'files scripts generated' },
 				{ text: 'Add a style', href: '/developers/add-a-style/', doc: 'developers/add-a-style.md', keywords: 'variation colors contrast' },
 				{ text: 'Make a child theme', href: '/developers/child-theme/', doc: 'developers/child-theme.md', keywords: 'css functions override' },
+				{ text: 'Add a pattern to the theme', href: '/developers/new-pattern/', doc: 'developers/new-pattern.md', keywords: 'section blocks build test' },
 			],
 		},
 		{
