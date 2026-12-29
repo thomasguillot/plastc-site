@@ -89,7 +89,7 @@ Spacefast is the host. `sf` is its command line tool: `npx spacefast`, signed in
    ```
 
 5. Run `npm run live`. It fails on a cookie, a request to another server, a script of the host, missing security headers, a page that does not open, or a site that search engines are told to skip.
-6. Signed out and on a phone, open the home page and a search, try a style, and press "Try it in WordPress Playground": WordPress has to open with the demo content and its shop. Press the download button.
+6. Signed out, in a window of 390 pixels and in one of 1440, open the home page and a search, try a style, and press "Try it in WordPress Playground": WordPress has to open with the demo content and its shop. Press the download button.
 
 For an update, name the Space in place of the team, slug, name and access: `sf publish . --prebuilt --space plastc-wp --spa false --message "What changed" --no-open --wait --yes`. Steps 3 and 4 are done then.
 
