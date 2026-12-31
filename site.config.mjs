@@ -4,7 +4,8 @@ import { defineSite } from 'documentation-site/config';
 export default defineSite( {
 	slug: 'plastc',
 	repository: 'https://github.com/thomasguillot/plastc',
-	scheme: 'light',
+	// "only" keeps a browser that forces dark mode from repainting a light design.
+	scheme: 'only light',
 	social: 'Plastc: A site you want to press, beside a panel with a readout and raised buttons',
 	readers: 'For the people who fill the pages, and for those who build on the theme.',
 	alone: 'It works without WooCommerce. The shop needs WooCommerce 11.4 or later.',
